@@ -1,0 +1,503 @@
+### T001 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: React에서 useEffect 의존성 배열을 빈 배열로 두면 정확히 언제 실행되나요?
+A:
+빈 배열(`[]`)을 넣으면 effect는 **컴포넌트가 화면에 처음 나타난 직후(마운트 직후) 한 번만** 실행돼요. cleanup 함수를 돌려주면 그건 컴포넌트가 화면에서 사라질 때(언마운트) 한 번 실행되고요.
+
+```jsx
+useEffect(() => {
+  console.log('마운트됨');
+  return () => console.log('언마운트됨');
+}, []);
+```
+
+의존성 배열은 세 가지 경우로 정리하면 기억하기 쉬워요.
+
+| 작성 방식 | 실행 시점 |
+|---|---|
+| 배열 없음 `useEffect(fn)` | 매 렌더링 후마다 |
+| 빈 배열 `useEffect(fn, [])` | 마운트 직후 한 번 |
+| 값 있음 `useEffect(fn, [a, b])` | 마운트 직후 + `a`나 `b`가 바뀐 렌더링 후 |
+
+값이 "바뀌었는지"는 React가 이전 렌더링 때 값과 이번 값을 **`Object.is`로 하나씩 비교**해서 판단해요. 숫자나 문자열은 내용이 같으면 같다고 보지만, 객체·배열·함수는 내용이 같아도 새로 만들어졌으면 다른 값으로 봐요.
+
+그리고 effect는 렌더링이 화면에 반영된 **뒤에** 실행되기 때문에, effect 안에서 DOM 크기를 재거나 데이터를 불러오는 작업을 해도 첫 화면 그리기를 막지 않아요.
+
+### T002 | parents=T001 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 근데 마운트될 때 한 번이라면서 개발 서버에서는 콘솔 로그가 2번씩 찍혀요. 제가 뭘 잘못 짠 건가요?
+A:
+잘못 짠 게 아니라 **`StrictMode`가 일부러 그렇게 하는 거예요.** Vite나 Next.js로 만든 프로젝트는 보통 `main.jsx`나 루트에서 앱을 `<React.StrictMode>`로 감싸 두는데, 이 모드에서는 개발 중에 컴포넌트를 이렇게 한 번 더 돌려 봐요.
+
+1. 마운트 → effect 실행 (`마운트됨`)
+2. 곧바로 가짜 언마운트 → cleanup 실행 (`언마운트됨`)
+3. 다시 마운트 → effect 실행 (`마운트됨`)
+
+그래서 로그가 `마운트됨 → 언마운트됨 → 마운트됨` 순서로 찍혀요. 목적은 **cleanup을 빼먹은 effect를 일찍 찾아내는 것**이에요. 예를 들어 이벤트 리스너를 등록만 하고 해제하지 않았다면, 이 과정에서 리스너가 두 개 붙어서 문제가 바로 드러나요.
+
+StrictMode를 지우면 로그는 한 번만 찍히지만, 그건 증상을 가리는 것뿐이라 권장하지 않아요. 두 번 실행돼도 결과가 똑같도록 cleanup을 제대로 짜는 게 정석이에요.
+
+### T003 | parents=T002 | type=prev | clue=키워드 | intent=심화 질문
+Q: StrictMode 때문에 fetch 요청도 2번 나가던데, 서버에 부담이 가거나 응답이 꼬이지는 않나요?
+A:
+개발 중에는 실제로 요청이 두 번 나가요. 다만 이 이중 실행은 **개발 모드에서만** 일어나고, `npm run build`로 만든 프로덕션 빌드에서는 요청이 한 번만 나가요. 그러니 서버 부담은 개발 환경에서만 생기는 문제예요.
+
+응답이 꼬일 수 있는 건 맞아요. 첫 번째 요청의 응답이 늦게 도착해서 두 번째 결과를 덮어쓸 수 있거든요. 그래서 cleanup에서 **앞 요청을 취소**해 두는 게 좋아요. 브라우저 기본 기능인 `AbortController`를 쓰면 돼요.
+
+```jsx
+useEffect(() => {
+  const controller = new AbortController();
+
+  fetch('/api/products', { signal: controller.signal })
+    .then((res) => res.json())
+    .then((data) => setProducts(data))
+    .catch((err) => {
+      if (err.name === 'AbortError') return; // 취소된 요청은 무시
+      setError(err);
+    });
+
+  return () => controller.abort(); // 언마운트(또는 재실행 전)에 취소
+}, []);
+```
+
+이렇게 하면 StrictMode에서 첫 요청은 가짜 언마운트 때 취소되고, 두 번째 요청만 화면에 반영돼요. 네트워크 탭에는 첫 요청이 `(canceled)`로 표시될 거예요. 서버 쪽에서 이미 요청을 받은 뒤라면 처리 자체는 일어날 수 있으니, 조회가 아니라 결제·생성 같은 요청은 effect가 아니라 버튼 클릭 같은 이벤트 핸들러에서 보내는 게 원칙이에요.
+
+### T004 | parents=T003 | type=prev | clue=키워드 | intent=적용 질문
+Q: AbortController 예시를 axios로 바꾸면 signal은 어디에 넣어요?
+A:
+axios도 0.22 버전부터 `signal` 옵션을 지원해서 거의 똑같이 쓰면 돼요. 요청 설정 객체에 넣으면 됩니다.
+
+```jsx
+useEffect(() => {
+  const controller = new AbortController();
+
+  axios
+    .get('/api/products', { signal: controller.signal })
+    .then((res) => setProducts(res.data))
+    .catch((err) => {
+      if (axios.isCancel(err)) return; // 취소는 에러로 취급하지 않음
+      setError(err);
+    });
+
+  return () => controller.abort();
+}, []);
+```
+
+차이점은 두 가지예요.
+
+- 취소됐을 때 fetch는 `AbortError`를 던지지만, axios는 `CanceledError`를 던져요. 그래서 `err.name`보다 `axios.isCancel(err)`로 확인하는 게 안전해요.
+- 응답 데이터가 `res.json()`이 아니라 `res.data`에 바로 들어 있어요.
+
+예전 자료에 나오는 `CancelToken` 방식은 지금은 deprecated라서 새 코드에서는 `signal`을 쓰시면 돼요.
+
+### T005 | parents=T001 | type=back | clue=키워드 | intent=심화 질문
+Q: 의존성 배열 값을 Object.is로 따진다고 하셨는데, 필터 조건 객체를 넣었더니 요청이 무한으로 나가요. Object.is 때문인가요?
+A:
+네, 정확히 그 문제예요. 아마 코드가 이런 모양일 거예요.
+
+```jsx
+function ProductList({ category, maxPrice }) {
+  const [products, setProducts] = useState([]);
+  const filter = { category, maxPrice }; // 렌더링마다 새 객체
+
+  useEffect(() => {
+    fetchProducts(filter).then(setProducts);
+  }, [filter]);
+}
+```
+
+흐름을 따라가 보면 이래요.
+
+1. 렌더링 → `filter` 객체가 새로 만들어짐
+2. 이전 `filter`와 `Object.is` 비교 → 내용은 같아도 **다른 객체라서 "바뀜"**으로 판단
+3. effect 실행 → `setProducts`로 상태 변경 → 다시 렌더링
+4. 1번으로 돌아감
+
+해결 방법은 두 가지예요.
+
+**방법 1: 원시값을 의존성에 넣기 (가장 간단)**
+```jsx
+useEffect(() => {
+  fetchProducts({ category, maxPrice }).then(setProducts);
+}, [category, maxPrice]);
+```
+문자열·숫자는 내용으로 비교되니까 값이 실제로 바뀔 때만 실행돼요.
+
+**방법 2: `useMemo`로 객체를 고정하기**
+```jsx
+const filter = useMemo(() => ({ category, maxPrice }), [category, maxPrice]);
+```
+`category`나 `maxPrice`가 바뀔 때만 새 객체를 만들기 때문에, 그 외 렌더링에서는 같은 객체가 유지돼요. 필터 객체를 자식 컴포넌트에 넘기거나 여러 곳에서 써야 할 때 유용해요.
+
+### T006 | parents=T005 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 아 렌더링마다 새 객체라서 계속 다르다고 본 거였군요
+A:
+맞아요. 객체는 "내용"이 아니라 "같은 물건인지"로 비교된다는 것만 기억해 두시면 비슷한 무한 루프는 대부분 바로 잡으실 수 있어요.
+
+### T007 | parents=T005 | type=prev | clue=키워드 | intent=심화 질문
+Q: useMemo로 필터 객체를 감쌌는데 eslint가 exhaustive-deps 경고를 띄워요. 경고에서 넣으라는 걸 다 넣어도 괜찮은 건가요?
+A:
+대부분은 **경고대로 넣는 게 맞아요.** `react-hooks/exhaustive-deps` 규칙은 effect나 `useMemo` 안에서 쓰는 값 중에 의존성 배열에 빠진 걸 알려 주는데, 빠진 값이 있으면 그 값이 바뀌어도 예전 값으로 계산하는 버그가 생기거든요.
+
+예를 들어 이렇게 쓰셨다면
+
+```jsx
+const filter = useMemo(
+  () => ({ category, maxPrice, sort: sortOrder }),
+  [category, maxPrice] // sortOrder 빠짐 → 경고
+);
+```
+
+정렬 순서를 바꿔도 `filter`가 그대로라서 목록이 안 바뀌는 버그가 생겨요. `sortOrder`를 넣으면 해결돼요.
+
+다만 경고대로 넣었더니 다시 무한 루프가 생긴다면, 넣으라는 값 자체가 매 렌더링마다 새로 만들어지는 객체나 함수라는 뜻이에요. 그때는 그 값을 의존성에서 빼는 게 아니라, 그 값을 `useMemo`·`useCallback`으로 고정하거나 effect 안으로 옮기는 식으로 **원인을 고쳐야** 해요.
+
+### T008 | parents=T007 | type=prev | clue=단서 없음 | intent=추가 설명
+Q: 경고를 끄는 eslint-disable 주석은 아예 쓰면 안 돼요?
+A:
+금지까지는 아니지만 **거의 마지막 수단**으로 보시면 돼요. 쓸 만한 경우는 이 정도예요.
+
+- 정말로 마운트 시점의 값만 의도적으로 쓰고, 이후 바뀌어도 무시해야 하는 경우 (예: 첫 진입 시 로그를 한 번만 남기기)
+- 외부 라이브러리가 매번 새 함수를 돌려줘서 고정할 방법이 없는 경우
+
+이럴 때도 주석에 이유를 같이 남겨 두세요.
+
+```jsx
+useEffect(() => {
+  logPageView(initialPath);
+  // 첫 진입 경로만 기록하는 것이 의도라 initialPath 변경은 무시함
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
+```
+
+이유 없이 꺼 둔 주석은 나중에 코드를 고친 사람이 값을 추가해도 경고를 못 받아서, 찾기 어려운 버그로 이어지는 경우가 많아요. 팀 프로젝트라면 코드 리뷰에서 이 주석이 보이면 이유를 묻는 규칙을 두는 것도 좋아요.
+
+### T009 | parents=T003 | type=back | clue=되돌아가는 말 | intent=적용 질문
+Q: 아까 fetch에 AbortController 붙인 예시 있잖아요. 검색창에 입력할 때마다 요청이 나가는데 거기에 0.3초 디바운스를 더하려면 어떻게 짜요?
+A:
+그 구조에 `setTimeout`만 더하면 돼요. 검색어가 바뀔 때마다 effect가 다시 실행되는데, 재실행 전에 cleanup이 먼저 돌기 때문에 **이전 타이머를 지우고 이전 요청을 취소**하는 일을 한 곳에서 처리할 수 있어요.
+
+```jsx
+function SearchBox() {
+  const [keyword, setKeyword] = useState('');
+  const [results, setResults] = useState([]);
+
+  useEffect(() => {
+    if (!keyword.trim()) {
+      setResults([]);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      fetch(`/api/search?q=${encodeURIComponent(keyword)}`, {
+        signal: controller.signal,
+      })
+        .then((res) => res.json())
+        .then(setResults)
+        .catch((err) => {
+          if (err.name !== 'AbortError') console.error(err);
+        });
+    }, 300);
+
+    return () => {
+      clearTimeout(timer);  // 아직 안 나간 요청은 타이머째 취소
+      controller.abort();   // 이미 나간 요청은 응답 무시
+    };
+  }, [keyword]);
+
+  return (
+    <>
+      <input value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+      <ul>{results.map((r) => <li key={r.id}>{r.title}</li>)}</ul>
+    </>
+  );
+}
+```
+
+사용자가 "react"를 빠르게 치면 `r`, `re`, `rea`, `reac` 단계의 타이머는 300ms가 지나기 전에 전부 지워지고, 마지막 `react`만 요청이 나가요. 입력창 자체는 `keyword` 상태로 바로 바뀌니까 타이핑이 느려지지도 않고요.
+
+### T010 | parents=T009 | type=prev | clue=키워드 | intent=적용 질문
+Q: 디바운스 부분만 useDebounce라는 커스텀 훅으로 빼서 다른 화면에서도 쓰고 싶어요. 어떻게 생기나요?
+A:
+"입력값을 받아서, 일정 시간 동안 안 바뀌면 그 값을 돌려주는 훅"으로 만들면 어디서든 쓸 수 있어요. 요청 로직은 훅 밖에 두는 게 재사용하기 좋아요.
+
+```jsx
+// hooks/useDebounce.js
+import { useEffect, useState } from 'react';
+
+export function useDebounce(value, delay = 300) {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return debounced;
+}
+```
+
+검색 화면에서는 이렇게 써요.
+
+```jsx
+const [keyword, setKeyword] = useState('');
+const debouncedKeyword = useDebounce(keyword, 300);
+
+useEffect(() => {
+  if (!debouncedKeyword.trim()) return;
+  const controller = new AbortController();
+  fetch(`/api/search?q=${encodeURIComponent(debouncedKeyword)}`, {
+    signal: controller.signal,
+  })
+    .then((res) => res.json())
+    .then(setResults)
+    .catch((err) => {
+      if (err.name !== 'AbortError') console.error(err);
+    });
+  return () => controller.abort();
+}, [debouncedKeyword]);
+```
+
+이렇게 나누면 요청 effect는 `debouncedKeyword`가 바뀔 때만 실행돼요. 주소 검색, 상품 필터, 자동 저장처럼 "입력이 멈추면 뭔가 하기" 기능에 그대로 재사용할 수 있어요.
+
+### T011 | parents=T010 | type=correct | clue=키워드 | intent=의심·정정
+Q: useDebounce 훅에서 cleanup으로 clearTimeout을 하면, 사용자가 입력을 멈춘 마지막 값까지 지워져서 안 넘어오는 거 아니에요?
+A:
+마지막 값은 안 지워져요. cleanup은 **effect가 다시 실행되기 직전**이나 언마운트 때만 돌거든요.
+
+"abc"를 입력하는 경우를 따라가 볼게요.
+
+| 시점 | 일어나는 일 |
+|---|---|
+| `a` 입력 | 타이머 A 시작 |
+| `ab` 입력 | 값이 바뀌어 effect 재실행 → 먼저 cleanup으로 타이머 A 삭제 → 타이머 B 시작 |
+| `abc` 입력 | 타이머 B 삭제 → 타이머 C 시작 |
+| 입력 멈춤 | 값이 더 안 바뀌니 cleanup이 안 돔 → 300ms 뒤 타이머 C 실행 → `debounced = 'abc'` |
+
+즉 지워지는 건 "다음 입력에 밀려난" 타이머뿐이고, 마지막 타이머는 끝까지 살아남아요. 예외는 300ms가 지나기 전에 컴포넌트가 사라지는 경우인데, 그때는 화면이 없으니 지워지는 게 오히려 맞는 동작이에요.
+
+### T012 | parents=ROOT | type=root | clue=주제 전환 말 | intent=새 주제 시작
+Q: 주제를 바꿔서요, 해외 거래처에 납품이 2주 늦어진다는 사과 메일을 영어로 써야 해요. 초안 하나 부탁드려요
+A:
+상황을 일반적인 경우로 가정해서 초안을 드릴게요. 괄호 부분은 실제 내용으로 바꿔 주세요.
+
+---
+
+**Subject: Delay in Shipment of Order No. [12345]**
+
+Dear Mr. [Last name],
+
+I am writing to inform you that the shipment of your order No. [12345], originally scheduled for [December 6], will be delayed by approximately two weeks.
+
+This delay is due to [an unexpected shortage of a key component from our supplier]. We have already secured an alternative source and are making every effort to minimize the impact on your schedule.
+
+We deeply regret the trouble this may cause and fully understand the importance of timely delivery to your operations. We will confirm the revised delivery date as soon as possible.
+
+Please do not hesitate to contact me if you have any questions or concerns.
+
+Yours sincerely,
+[Your name]
+[Title / Company]
+
+---
+
+사과 메일은 **지연 사실 → 원인 → 대책 → 다음 연락 약속** 순서로 쓰면 읽는 사람이 상황을 빨리 파악해요. 원인은 너무 자세히 쓰기보다 한 문장으로 정리하는 게 좋아요.
+
+### T013 | parents=T012 | type=prev | clue=지시어 | intent=적용 질문
+Q: 방금 초안은 너무 격식체 같아요. 5년 넘게 거래한 담당자 Mark한테 보내는 거라 좀 더 간결하고 편하게 바꿔 주세요
+A:
+오래 거래한 사이라면 이름으로 부르고 문장을 짧게 끊는 게 자연스러워요.
+
+---
+
+**Subject: Order #12345 – Shipment Delayed by Two Weeks**
+
+Hi Mark,
+
+I wanted to let you know right away that order #12345 will ship about two weeks later than planned.
+
+One of our suppliers ran short on a key component. We've already lined up another source, so production should be back on track shortly.
+
+I'm sorry for the hassle. I'll send you the confirmed date as soon as I have it.
+
+Best,
+[Your name]
+
+---
+
+격식체 초안과 달리 `I am writing to inform you` 같은 도입 문장을 빼고 바로 본론으로 들어갔어요. `Best`나 `Thanks`로 마무리하면 친근하지만 업무 메일로도 무난해요.
+
+### T014 | parents=T013 | type=prev | clue=키워드 | intent=적용 질문
+Q: 간결한 메일에 새 납기일 12월 20일이랑 완성된 물량 먼저 부분 선적하는 제안까지 넣어서 완성본으로 주세요
+A:
+---
+
+**Subject: Order #12345 – New Ship Date Dec 20 + Partial Shipment Option**
+
+Hi Mark,
+
+Quick update on order #12345: the full shipment will now go out on **December 20**, about two weeks later than planned.
+
+One of our suppliers ran short on a key component. We've secured another source, and the rest of production is on schedule.
+
+To help in the meantime, we can send the units that are already finished (around 60% of the order) this week. Just let me know if that works for you, and we'll arrange it right away.
+
+We sincerely apologize for any inconvenience this may cause.
+
+Best,
+[Your name]
+
+---
+
+부분 선적 비율(60%)은 예시로 넣었으니 실제 수치로 바꿔 주세요. 제안이 들어가면 Mark가 답장으로 결정해야 하니까, `let me know if that works for you`처럼 답을 요청하는 문장을 꼭 넣는 게 좋아요.
+
+### T015 | parents=T014 | type=prev | clue=인용 | intent=심화 질문
+Q: "We sincerely apologize for any inconvenience" 이 문장은 너무 상투적이라던데 대신 쓸 만한 표현 있을까요?
+A:
+맞아요, 너무 자주 쓰여서 형식적으로 들릴 수 있어요. 특히 앞에서 편한 말투로 썼다면 이 문장만 튀어요. 상황을 구체적으로 짚는 표현이 더 진정성 있게 들려요.
+
+- `I know this throws off your schedule, and I'm sorry about that.`
+  → 상대가 겪을 불편을 구체적으로 인정하는 표현
+- `I'm sorry for the extra planning this puts on your team.`
+  → 상대 팀이 추가로 일해야 한다는 점을 짚는 표현
+- `Thanks for bearing with us on this one.`
+  → 사과보다 양해에 대한 감사로 마무리, 오래 거래한 사이에 잘 어울림
+
+Mark에게 보내는 메일이라면 첫 번째나 세 번째를 추천해요. 예를 들면 마지막 문단을 이렇게 바꿀 수 있어요.
+
+> I know this throws off your schedule, and I'm sorry about that. Thanks for bearing with us.
+
+### T016 | parents=T015 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 오 훨씬 사람이 쓴 느낌 나네요
+A:
+그렇죠. 상대 상황을 한 번 짚어 주는 것만으로도 메일 톤이 많이 부드러워져요. 그대로 보내셔도 괜찮을 것 같아요.
+
+### T017 | parents=T003 | type=back | clue=되돌아가는 말 | intent=다시 묻기
+Q: 아까 React 개발 모드에서 fetch 요청이 2번 나가는 건 프로덕션 빌드에선 안 생긴다고 하셨죠? 확실한가요? 배포했는데도 2번 찍히는 것 같아서요
+A:
+StrictMode 때문에 생기는 이중 실행은 **확실히 개발 모드에서만** 일어나요. 프로덕션 빌드에서는 StrictMode가 감싸져 있어도 effect를 한 번만 실행해요.
+
+그런데 배포 환경에서도 요청이 두 번 보인다면 원인이 다른 곳에 있는 거예요. 자주 나오는 경우를 확인해 보세요.
+
+1. **정말 프로덕션 빌드인지**: 서버에서 `npm run dev`나 `next dev`로 띄워 두었다면 여전히 개발 모드예요.
+2. **CORS preflight**: 네트워크 탭에 같은 주소로 `OPTIONS` 요청이 먼저 하나 찍히는 거라면, 브라우저가 자동으로 보내는 사전 확인이라 정상이에요.
+3. **컴포넌트가 실제로 두 번 마운트됨**: 부모에서 `key`가 바뀌거나, 조건부 렌더링으로 컴포넌트가 사라졌다 다시 생기면 effect도 다시 실행돼요.
+4. **같은 데이터를 두 컴포넌트가 각자 요청함**: 헤더와 본문이 둘 다 사용자 정보를 불러오는 경우처럼요.
+
+3번과 4번은 코드 구조 문제라서, 실무에서는 React Query 같은 데이터 패칭 라이브러리로 같은 요청을 하나로 합쳐 처리하는 경우가 많아요.
+
+### T018 | parents=T017 | type=prev | clue=키워드 | intent=심화 질문
+Q: React Query를 쓰면 중복 요청 합치기랑 요청 취소를 직접 안 짜도 되는 거예요?
+A:
+대부분은 라이브러리가 맡아 줘요. TanStack Query(React Query) v5 기준으로 정리하면 이래요.
+
+| 직접 짜던 것 | React Query에서는 |
+|---|---|
+| 같은 데이터 중복 요청 | 같은 `queryKey`로 동시에 요청하면 **한 번만** 보내고 결과를 공유 |
+| 응답 캐싱 | 받은 데이터를 캐시에 두고, 다른 화면에서 다시 쓰면 바로 보여 줌 |
+| 언마운트 시 취소 | `queryFn`이 받는 `signal`을 fetch에 넘기면 자동 취소 |
+| 로딩·에러 상태 | `isPending`, `isError`, `data`를 바로 제공 |
+
+```jsx
+const { data, isPending } = useQuery({
+  queryKey: ['products', category],
+  queryFn: ({ signal }) =>
+    fetch(`/api/products?category=${category}`, { signal }).then((r) => r.json()),
+});
+```
+
+다만 취소는 `signal`을 직접 fetch나 axios에 넘겨 줘야 동작해요. 그리고 결제·저장처럼 서버 상태를 바꾸는 요청은 `useQuery`가 아니라 `useMutation`으로 따로 다뤄야 해요.
+
+### T019 | parents=T010, T018 | type=multi | clue=명시적 비교 | intent=종합
+Q: useDebounce 훅이랑 React Query 둘을 같이 쓰면 검색 코드가 어떻게 바뀌어요?
+A:
+디바운스는 훅이 맡고, 요청·취소·캐싱은 React Query가 맡도록 나누면 effect가 아예 없어져요.
+
+```jsx
+import { useState } from 'react';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
+import { useDebounce } from './hooks/useDebounce';
+
+function SearchBox() {
+  const [keyword, setKeyword] = useState('');
+  const debouncedKeyword = useDebounce(keyword.trim(), 300);
+
+  const { data: results = [], isFetching } = useQuery({
+    queryKey: ['search', debouncedKeyword],
+    queryFn: ({ signal }) =>
+      fetch(`/api/search?q=${encodeURIComponent(debouncedKeyword)}`, { signal })
+        .then((res) => res.json()),
+    enabled: debouncedKeyword.length > 0, // 빈 검색어면 요청 안 함
+    placeholderData: keepPreviousData,    // 새 결과 오기 전까지 이전 결과 유지
+    staleTime: 60_000,                    // 같은 검색어는 1분간 다시 요청 안 함
+  });
+
+  return (
+    <>
+      <input value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+      {isFetching && <span>검색 중…</span>}
+      <ul>{results.map((r) => <li key={r.id}>{r.title}</li>)}</ul>
+    </>
+  );
+}
+```
+
+달라진 점은 이래요.
+
+- `useEffect`, `AbortController`, `setResults`가 전부 사라졌어요. 검색어가 바뀌면 `queryKey`가 바뀌고, 이전 요청은 `signal`로 자동 취소돼요.
+- 한 번 검색한 단어를 다시 치면 캐시에서 바로 보여 줘요.
+- `keepPreviousData` 덕분에 새 결과를 기다리는 동안 목록이 깜빡이며 비지 않아요.
+
+### T020 | parents=T001 | type=back | clue=키워드 | intent=심화 질문
+Q: 빈 배열 useEffect 안에서 setInterval로 1초마다 count를 올리는데, 화면에 계속 1만 떠요. 마운트 때 한 번만 실행돼서 그런 건가요?
+A:
+반은 맞아요. effect가 마운트 때 한 번만 실행되는 건 맞는데, 진짜 원인은 그 한 번 실행될 때 **`count` 값이 0으로 고정된 채 갇혀 버리는 것**이에요. 이걸 stale closure(오래된 클로저)라고 해요.
+
+```jsx
+const [count, setCount] = useState(0);
+
+useEffect(() => {
+  const id = setInterval(() => {
+    setCount(count + 1); // 여기의 count는 영원히 0
+  }, 1000);
+  return () => clearInterval(id);
+}, []);
+```
+
+interval 함수는 첫 렌더링 때 만들어졌고, 그때 `count`는 0이었어요. effect가 다시 실행되지 않으니 함수도 새로 안 만들어지고, 매초 `setCount(0 + 1)`만 반복해서 화면이 1에서 멈추는 거예요.
+
+가장 간단한 해결은 **함수형 업데이트**예요.
+
+```jsx
+setCount((prev) => prev + 1);
+```
+
+이렇게 하면 React가 항상 최신 값을 `prev`로 넘겨주기 때문에, 빈 배열을 유지한 채로 정상적으로 올라가요.
+
+### T021 | parents=T020 | type=prev | clue=단서 없음 | intent=추가 설명
+Q: 올리는 게 아니라 interval 안에서 최신 count를 읽어서 서버로 보내야 하면, useRef로 하는 방법도 있나요?
+A:
+네, 값을 "읽기만" 해야 할 때는 `useRef`가 잘 맞아요. ref는 렌더링마다 같은 객체가 유지되니까, interval 함수가 처음 만들어졌을 때 잡은 ref로도 항상 최신 값을 읽을 수 있어요.
+
+```jsx
+const [count, setCount] = useState(0);
+const countRef = useRef(count);
+
+// 렌더링될 때마다 최신 값을 ref에 복사
+useEffect(() => {
+  countRef.current = count;
+}, [count]);
+
+useEffect(() => {
+  const id = setInterval(() => {
+    sendToServer(countRef.current); // 항상 최신 count
+  }, 5000);
+  return () => clearInterval(id);
+}, []);
+```
+
+interval은 마운트 때 한 번만 만들어지고, 값은 ref를 통해 최신으로 읽으니 타이머를 매번 새로 만들 필요가 없어요. 다만 `countRef.current`를 바꿔도 화면은 다시 그려지지 않으니, 화면에 보여 줄 값은 계속 state로 두고 ref는 읽기용으로만 쓰세요.
+
+### T022 | parents=T021 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: ref로 바꾸니까 바로 최신 값이 넘어가네요 감사합니다
+A:
+잘 됐네요! 화면에 보여 줄 값은 state, 타이머나 이벤트 안에서 최신 값을 읽기만 할 값은 ref로 나눠 두시면 같은 문제가 다시 생기지 않을 거예요.

@@ -1,0 +1,239 @@
+[
+ {
+  "session_id": "D2S002",
+  "turn_id": "T012",
+  "gold": [
+   "T010"
+  ],
+  "judge": [
+   "T009"
+  ],
+  "type": "기타(다른 이전 턴)",
+  "reason": "'아까 25%' 최초 언급"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T013",
+  "gold": [
+   "T012"
+  ],
+  "judge": [
+   "ROOT"
+  ],
+  "type": "ROOT 여부 차이",
+  "reason": "새 문제: 질병 검사"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T004",
+  "gold": [
+   "T003"
+  ],
+  "judge": [
+   "ROOT"
+  ],
+  "type": "ROOT 여부 차이",
+  "reason": "복합 인덱스 순서 새 질문"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T007",
+  "gold": [
+   "T005"
+  ],
+  "judge": [
+   "ROOT"
+  ],
+  "type": "ROOT 여부 차이",
+  "reason": "EXPLAIN type 새 질문"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T014",
+  "gold": [
+   "T013"
+  ],
+  "judge": [
+   "ROOT"
+  ],
+  "type": "ROOT 여부 차이",
+  "reason": "PR 승인 수, 자체완결"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T015",
+  "gold": [
+   "T014"
+  ],
+  "judge": [
+   "ROOT"
+  ],
+  "type": "ROOT 여부 차이",
+  "reason": "머지 방식, 자체완결"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T028",
+  "gold": [
+   "T026"
+  ],
+  "judge": [
+   "T025"
+  ],
+  "type": "기타(다른 이전 턴)",
+  "reason": "1초→50ms 수치"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T003",
+  "gold": [
+   "T002"
+  ],
+  "judge": [
+   "T001"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "굽는 법을 에어프라이어로"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T008",
+  "gold": [
+   "T006",
+   "T007"
+  ],
+  "judge": [
+   "T006"
+  ],
+  "type": "여러 부모 누락",
+  "reason": "반나절 동선"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T029",
+  "gold": [
+   "T028"
+  ],
+  "judge": [
+   "T026"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "야경 화질 RAW"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T009",
+  "gold": [
+   "T002",
+   "T003",
+   "T006"
+  ],
+  "judge": [
+   "T003",
+   "T006"
+  ],
+  "type": "여러 부모 누락",
+  "reason": "산책+신호훈련 결합"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T008",
+  "gold": [
+   "T001"
+  ],
+  "judge": [
+   "T007"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "측정 도구 언급 이어"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T012",
+  "gold": [
+   "T011"
+  ],
+  "judge": [
+   "T010"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "'몇 편' T010 언급"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T016",
+  "gold": [
+   "T015"
+  ],
+  "judge": [
+   "T014"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "캡션 위치"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T017",
+  "gold": [
+   "T016"
+  ],
+  "judge": [
+   "T014"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "T014 코드가 booktabs"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T030",
+  "gold": [
+   "T029"
+  ],
+  "judge": [
+   "T024"
+  ],
+  "type": "먼 부모 vs 바로 앞 턴",
+  "reason": "첫 캠핑 체크리스트"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T007",
+  "gold": [
+   "T002",
+   "T005"
+  ],
+  "judge": [
+   "T001",
+   "T002"
+  ],
+  "type": "기타(다른 이전 턴)",
+  "reason": "존 2+8주 계획 결합"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T014",
+  "gold": [
+   "T002",
+   "T003"
+  ],
+  "judge": [
+   "T003"
+  ],
+  "type": "여러 부모 누락",
+  "reason": "자료구조 복귀, 리사이징"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T011",
+  "gold": [
+   "T003",
+   "T007"
+  ],
+  "judge": [
+   "T002",
+   "T007"
+  ],
+  "type": "기타(다른 이전 턴)",
+  "reason": "무릎+웨이팅 결합"
+ }
+]

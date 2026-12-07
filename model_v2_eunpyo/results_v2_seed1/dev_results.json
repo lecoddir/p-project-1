@@ -1,0 +1,166 @@
+{
+ "dev_folder": "verification",
+ "seed": 1,
+ "R0-D0": {
+  "synthetic_cv_F1": 78.23,
+  "thr": 0.6,
+  "root_thr": null,
+  "F1": 46.39,
+  "TP": 225,
+  "FP": 284,
+  "FN": 236,
+  "root_pred": 136,
+  "root_hit": 14,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": -4.45,
+  "diff_ci95": [
+   -10.85,
+   3.39
+  ]
+ },
+ "R1-D0": {
+  "synthetic_cv_F1": 77.51,
+  "thr": 0.6,
+  "root_thr": null,
+  "F1": 47.48,
+  "TP": 231,
+  "FP": 281,
+  "FN": 230,
+  "root_pred": 142,
+  "root_hit": 14,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": -3.36,
+  "diff_ci95": [
+   -10.56,
+   5.33
+  ]
+ },
+ "R2-D0": {
+  "synthetic_cv_F1": 79.05,
+  "thr": 0.5,
+  "root_thr": 0.45,
+  "F1": 49.02,
+  "TP": 237,
+  "FP": 269,
+  "FN": 224,
+  "root_pred": 111,
+  "root_hit": 14,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": -1.83,
+  "diff_ci95": [
+   -8.74,
+   6.71
+  ]
+ },
+ "R0-D1": {
+  "synthetic_cv_F1": 68.06,
+  "thr": 0.55,
+  "root_thr": null,
+  "F1": 54.0,
+  "TP": 250,
+  "FP": 215,
+  "FN": 211,
+  "root_pred": 31,
+  "root_hit": 1,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": 3.15,
+  "diff_ci95": [
+   -1.38,
+   9.1
+  ]
+ },
+ "R1-D1": {
+  "synthetic_cv_F1": 69.66,
+  "thr": 0.45,
+  "root_thr": null,
+  "F1": 53.0,
+  "TP": 265,
+  "FP": 274,
+  "FN": 196,
+  "root_pred": 68,
+  "root_hit": 9,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": 2.16,
+  "diff_ci95": [
+   -3.93,
+   10.16
+  ]
+ },
+ "R2-D1": {
+  "synthetic_cv_F1": 71.32,
+  "thr": 0.55,
+  "root_thr": 0.25,
+  "F1": 53.22,
+  "TP": 248,
+  "FP": 223,
+  "FN": 213,
+  "root_pred": 49,
+  "root_hit": 8,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": 2.38,
+  "diff_ci95": [
+   -3.69,
+   10.16
+  ]
+ },
+ "R0-D2": {
+  "synthetic_cv_F1": 78.79,
+  "thr": 0.45,
+  "root_thr": null,
+  "F1": 56.4,
+  "TP": 291,
+  "FP": 280,
+  "FN": 170,
+  "root_pred": 22,
+  "root_hit": 3,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": 5.55,
+  "diff_ci95": [
+   0.68,
+   12.47
+  ]
+ },
+ "R1-D2": {
+  "synthetic_cv_F1": 79.63,
+  "thr": 0.75,
+  "root_thr": null,
+  "F1": 57.23,
+  "TP": 275,
+  "FP": 225,
+  "FN": 186,
+  "root_pred": 33,
+  "root_hit": 8,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": 6.39,
+  "diff_ci95": [
+   1.08,
+   14.11
+  ]
+ },
+ "R2-D2": {
+  "synthetic_cv_F1": 80.41,
+  "thr": 0.65,
+  "root_thr": 0.2,
+  "F1": 58.69,
+  "TP": 287,
+  "FP": 230,
+  "FN": 174,
+  "root_pred": 2,
+  "root_hit": 1,
+  "root_gold": 25,
+  "prev_F1": 50.84,
+  "diff": 7.85,
+  "diff_ci95": [
+   2.8,
+   14.62
+  ]
+ }
+}

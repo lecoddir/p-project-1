@@ -1,0 +1,4545 @@
+[
+ {
+  "session_id": "D2S001",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T002",
+     "T006"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S002",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "되돌아가는 말",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": false,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "마무리 인사"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S003",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T005",
+     "T006"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T016"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T011",
+     "T013"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S004",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T004",
+     "T006"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S005",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "명시적 비교",
+    "intent": "비교"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T004",
+     "T009"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T018"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T020"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T021"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T023",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T024",
+    "parents": [
+     "T023"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T025",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T026",
+    "parents": [
+     "T025"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T027",
+    "parents": [
+     "T009",
+     "T026"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T028",
+    "parents": [
+     "T026"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T029",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T030",
+    "parents": [
+     "T029"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "명시적 비교",
+    "intent": "차이"
+   },
+   {
+    "turn_id": "T031",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T032",
+    "parents": [
+     "T031"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T033",
+    "parents": [
+     "T032"
+    ],
+    "score": false,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "마무리 인사"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S006",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S007",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T008",
+     "T009"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S008",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "명시적 비교",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S009",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "인용",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T017"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T010",
+     "T018"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T020"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T021"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S010",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T006",
+     "T007"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "되돌아가는 말",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T016"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T017"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T017"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T019"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T016",
+     "T017"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T023",
+    "parents": [
+     "T022"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T024",
+    "parents": [
+     "T023"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T025",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T026",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T027",
+    "parents": [
+     "T026"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T028",
+    "parents": [
+     "T027"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T029",
+    "parents": [
+     "T028"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T030",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T031",
+    "parents": [
+     "T030"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T032",
+    "parents": [
+     "T028",
+     "T031"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T033",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T034",
+    "parents": [
+     "T033"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "명시적 비교",
+    "intent": "비교"
+   },
+   {
+    "turn_id": "T035",
+    "parents": [
+     "T020"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T036",
+    "parents": [
+     "T035"
+    ],
+    "score": false,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "마무리 인사"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S011",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T002",
+     "T003",
+     "T006"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S012",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T003",
+     "T009"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "되돌아가는 말",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S013",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T017"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T007",
+     "T017"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T019"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T021"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S014",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S015",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "되돌아가는 말",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T017"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T019"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T021"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T023",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T024",
+    "parents": [
+     "T023"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T025",
+    "parents": [
+     "T011",
+     "T019"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T026",
+    "parents": [
+     "T025"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T027",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T028",
+    "parents": [
+     "T027"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T029",
+    "parents": [
+     "T027"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T030",
+    "parents": [
+     "T029"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T031",
+    "parents": [
+     "T030"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T032",
+    "parents": [
+     "T006",
+     "T027"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T033",
+    "parents": [
+     "T032"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T034",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T035",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T036",
+    "parents": [
+     "T035"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T037",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T038",
+    "parents": [
+     "T037"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T039",
+    "parents": [
+     "T037"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T040",
+    "parents": [
+     "T039"
+    ],
+    "score": false,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "마무리 인사"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S016",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S017",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T007",
+     "T012"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S018",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T001",
+     "T012"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T016"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S019",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "예시 요청"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T007"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T001",
+     "T005"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "키워드",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S020",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T006",
+     "T007"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "비교"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T016"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T018"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T021"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T023",
+    "parents": [
+     "T019"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T024",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T025",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T026",
+    "parents": [
+     "T025"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T027",
+    "parents": [
+     "T026"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T028",
+    "parents": [
+     "T027"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T029",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T030",
+    "parents": [
+     "T029"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T031",
+    "parents": [
+     "T025",
+     "T029"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "차이"
+   },
+   {
+    "turn_id": "T032",
+    "parents": [
+     "T024",
+     "T031"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T033",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "다시 묻기"
+   },
+   {
+    "turn_id": "T034",
+    "parents": [
+     "T033"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S021",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T005"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T002",
+     "T005"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S022",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T010"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T002",
+     "T003"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "비교"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T014"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S023",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "되돌아가는 말",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "명시적 비교",
+    "intent": "비교"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "T012"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S024",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T008"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T001",
+     "T008"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   }
+  ]
+ },
+ {
+  "session_id": "D2S025",
+  "turns": [
+   {
+    "turn_id": "T001",
+    "parents": [
+     "ROOT"
+    ],
+    "score": false,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T002",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T003",
+    "parents": [
+     "T002"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T004",
+    "parents": [
+     "T003"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T005",
+    "parents": [
+     "T004"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T006",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T007",
+    "parents": [
+     "T006"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T008",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T009",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T010",
+    "parents": [
+     "T009"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "지시어",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T011",
+    "parents": [
+     "T003",
+     "T007"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "종합"
+   },
+   {
+    "turn_id": "T012",
+    "parents": [
+     "T011"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T013",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "주제 전환 말",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T014",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T015",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T016",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "correct",
+    "clue": "키워드",
+    "intent": "의심·정정"
+   },
+   {
+    "turn_id": "T017",
+    "parents": [
+     "T016"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T018",
+    "parents": [
+     "T015"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T019",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T020",
+    "parents": [
+     "T013"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T021",
+    "parents": [
+     "T020"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "심화 질문"
+   },
+   {
+    "turn_id": "T022",
+    "parents": [
+     "T021"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T023",
+    "parents": [
+     "T001"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "되돌아가는 말",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T024",
+    "parents": [
+     "ROOT"
+    ],
+    "score": true,
+    "type": "root",
+    "clue": "단서 없음",
+    "intent": "새 주제 시작"
+   },
+   {
+    "turn_id": "T025",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T026",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T027",
+    "parents": [
+     "T026"
+    ],
+    "score": true,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "짧은 반응"
+   },
+   {
+    "turn_id": "T028",
+    "parents": [
+     "T024"
+    ],
+    "score": true,
+    "type": "back",
+    "clue": "키워드",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T029",
+    "parents": [
+     "T028"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T030",
+    "parents": [
+     "T025",
+     "T026"
+    ],
+    "score": true,
+    "type": "multi",
+    "clue": "명시적 비교",
+    "intent": "적용 질문"
+   },
+   {
+    "turn_id": "T031",
+    "parents": [
+     "T030"
+    ],
+    "score": true,
+    "type": "prev",
+    "clue": "단서 없음",
+    "intent": "추가 설명"
+   },
+   {
+    "turn_id": "T032",
+    "parents": [
+     "T031"
+    ],
+    "score": false,
+    "type": "chat",
+    "clue": "단서 없음",
+    "intent": "마무리 인사"
+   }
+  ]
+ }
+]

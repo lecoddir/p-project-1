@@ -1,0 +1,258 @@
+### T001 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: 도커 처음 써보는데 스프링부트 프로젝트를 도커로 띄우려면 뭐부터 해야 돼?
+A:
+스프링부트 애플리케이션을 도커로 띄우는 흐름은 **① 실행 파일(jar) 만들기 → ② Dockerfile 작성 → ③ 이미지 빌드 → ④ 컨테이너 실행** 네 단계야. 처음이면 개념부터 짧게 잡고 가자.
+
+## 개념 세 가지만
+
+| 용어 | 비유 | 설명 |
+|---|---|---|
+| Dockerfile | 요리 레시피 | 이미지를 어떻게 만들지 적은 설정 파일 |
+| 이미지(Image) | 냉동 밀키트 | 실행에 필요한 OS 일부, JDK, 내 jar가 다 들어 있는 묶음. 읽기 전용 |
+| 컨테이너(Container) | 데운 밀키트 | 이미지를 실제로 실행한 상태. 여러 개 띄울 수 있음 |
+
+"내 PC에서는 되는데 서버에서는 안 돼"가 생기는 이유는 대개 JDK 버전, 환경 변수, OS 차이 때문인데, 이미지에 실행 환경까지 같이 넣어 두니까 어디서 실행해도 똑같이 돌아가는 거야.
+
+## 1. jar 만들기
+
+Gradle 프로젝트라면:
+
+```bash
+./gradlew clean bootJar
+ls build/libs/
+# demo-0.0.1-SNAPSHOT.jar
+```
+
+Maven이면 `./mvnw clean package`, 결과는 `target/`에 생겨. `plain.jar`도 같이 생기는데, 그건 의존성이 빠진 파일이라 실행용이 아니야.
+
+## 2. Dockerfile 작성
+
+프로젝트 루트(build.gradle 옆)에 `Dockerfile`이라는 이름으로 만들어.
+
+```dockerfile
+# 실행에 필요한 JRE만 들어 있는 가벼운 이미지
+FROM eclipse-temurin:21-jre
+
+# 컨테이너 안 작업 폴더
+WORKDIR /app
+
+# 빌드된 jar를 이미지 안으로 복사
+COPY build/libs/*-SNAPSHOT.jar app.jar
+
+# 앱이 쓰는 포트 표시(문서용)
+EXPOSE 8080
+
+# 컨테이너가 시작될 때 실행할 명령
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+- `FROM`의 JDK 버전은 프로젝트가 쓰는 자바 버전과 맞춰야 해. build.gradle의 `sourceCompatibility`나 toolchain 버전을 확인해 봐.
+- `COPY`의 와일드카드가 plain.jar까지 잡으면 에러가 나니까, build.gradle에 `jar { enabled = false }`를 넣어 plain.jar 생성을 끄거나 정확한 파일명을 적어.
+
+## 3. 이미지 빌드
+
+```bash
+docker build -t demo-api:0.1 .
+docker images
+```
+
+`-t`는 이름:태그, 마지막 `.`은 "현재 폴더를 빌드 기준으로 쓴다"는 뜻이야. 점을 빼먹는 실수가 진짜 많아.
+
+## 4. 컨테이너 실행
+
+```bash
+docker run -d --name demo -p 8080:8080 demo-api:0.1
+docker ps
+docker logs -f demo
+```
+
+- `-d`: 백그라운드 실행
+- `-p 8080:8080`: **내 PC 포트:컨테이너 포트** 연결. 이걸 빼면 컨테이너 안에서만 8080이 열려 있어서 브라우저로 접속이 안 돼.
+- `docker logs -f`: 스프링 시작 로그를 실시간으로 봐. `Started DemoApplication`이 뜨면 성공.
+
+이제 브라우저에서 `http://localhost:8080`으로 접속해 보면 돼.
+
+## 자주 막히는 곳
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| `no main manifest attribute` | plain.jar가 복사됨 | bootJar 결과물을 정확히 지정 |
+| `UnsupportedClassVersionError` | 이미지 JDK 버전이 빌드 버전보다 낮음 | FROM의 버전 올리기 |
+| 브라우저 접속 안 됨 | `-p` 누락 | 포트 매핑 추가 |
+| DB 연결 실패 | 컨테이너 안에서 `localhost`는 컨테이너 자신 | DB 주소를 `host.docker.internal`이나 docker compose 서비스 이름으로 |
+
+마지막 DB 연결 문제는 거의 모든 사람이 한 번씩 겪어. 로컬 MySQL에 붙여야 한다면 `application.yml`의 `jdbc:mysql://localhost:3306/...`을 `jdbc:mysql://host.docker.internal:3306/...`으로 바꾸거나, 아예 MySQL도 컨테이너로 띄워서 docker compose로 묶는 게 깔끔해.
+
+## 정리용 명령어
+
+```bash
+docker stop demo      # 중지
+docker start demo     # 다시 시작
+docker rm demo        # 컨테이너 삭제 (중지 후)
+docker rmi demo-api:0.1   # 이미지 삭제
+```
+
+코드를 고친 뒤에는 **jar 다시 빌드 → 이미지 다시 빌드 → 기존 컨테이너 지우고 새로 실행** 순서로 해야 반영돼. 이 과정이 번거로우면 다음 단계로 멀티 스테이지 빌드나 docker compose를 쓰면 돼.
+
+## 다음 단계로 알아 두면 좋은 것
+
+- **이미지 태그 관리**: `latest`만 쓰면 어떤 버전이 떠 있는지 헷갈려. `demo-api:0.1`, `demo-api:0.2`처럼 버전을 붙이고, 깃 커밋 해시를 태그로 쓰는 팀도 많아.
+- **메모리 제한**: 컨테이너에 메모리 제한(`-m 512m`)을 걸면 최신 JDK는 그 안에서 힙 크기를 알아서 맞춰. 필요하면 `JAVA_OPTS`로 `-XX:MaxRAMPercentage=75`처럼 비율을 지정해.
+- **프로필 지정**: `docker run -e SPRING_PROFILES_ACTIVE=prod ...`처럼 환경 변수로 스프링 프로필을 바꿀 수 있어서, 이미지 하나로 개발·운영 설정을 나눠 쓸 수 있어.
+
+### T002 | parents=T001 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 매번 jar를 내 PC에서 빌드해야 돼? 이미지 만들 때 같이 빌드되게 못 해?
+A:
+**멀티 스테이지 빌드**를 쓰면 돼. 첫 단계에서 JDK로 빌드하고, 두 번째 단계에는 결과 jar만 가져와서 가벼운 JRE 이미지로 실행하는 방식이야.
+
+```dockerfile
+# 1단계: 빌드
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /src
+COPY gradlew settings.gradle build.gradle ./
+COPY gradle ./gradle
+RUN ./gradlew dependencies --no-daemon || true   # 의존성 캐시
+COPY src ./src
+RUN ./gradlew bootJar --no-daemon
+
+# 2단계: 실행
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /src/build/libs/*-SNAPSHOT.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+빌드 설정 파일을 소스보다 먼저 복사하는 이유는 **레이어 캐시** 때문이야. 소스만 고치면 의존성 다운로드 단계는 캐시를 재사용해서 두 번째 빌드부터 훨씬 빨라져. 이제 `docker build`만 하면 PC에 JDK가 없어도 이미지가 만들어져.
+
+### T003 | parents=T002 | type=prev | clue=지시어 | intent=추가 설명
+Q: 이거 빌드할 때 node_modules나 .git 같은 것도 다 같이 올라가?
+A:
+`docker build .`을 하면 현재 폴더 전체가 "빌드 컨텍스트"로 도커에 전달돼. 그래서 프로젝트 루트에 `.dockerignore` 파일을 만들어서 빼 주는 게 좋아.
+
+```
+.git
+.gradle
+build
+.idea
+*.log
+node_modules
+```
+
+전달되는 양이 줄어서 빌드가 빨라지고, `.env` 같은 민감한 파일이 실수로 이미지에 들어가는 것도 막을 수 있어. 멀티 스테이지에서는 컨테이너 안에서 다시 빌드하니까 로컬 `build` 폴더도 빼도 돼.
+
+### T004 | parents=T003 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 오 빌드 훨씬 빨라졌다
+A:
+캐시랑 .dockerignore 효과야! 의존성이 안 바뀌면 두 번째 빌드부터는 소스 컴파일만 다시 하니까 체감이 클 거야.
+
+### T005 | parents=T001 | type=back | clue=키워드 | intent=심화 질문
+Q: DB 연결 실패 얘기 있었잖아, MySQL도 컨테이너로 띄워서 같이 묶으려면 docker compose 어떻게 써?
+A:
+`docker-compose.yml`(또는 `compose.yaml`) 하나에 앱과 DB를 같이 정의하면 돼.
+
+```yaml
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: demo
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: demo1234
+      MYSQL_ROOT_PASSWORD: root1234
+    ports:
+      - "3307:3306"            # 내 PC에서 접속할 땐 3307
+    volumes:
+      - db-data:/var/lib/mysql # 컨테이너를 지워도 데이터 유지
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/demo
+      SPRING_DATASOURCE_USERNAME: demo
+      SPRING_DATASOURCE_PASSWORD: demo1234
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+```
+
+핵심 포인트:
+
+- **서비스 이름이 곧 호스트 이름**이야. 앱 컨테이너에서는 `db:3306`으로 MySQL에 접속해. compose가 같은 네트워크를 만들어 줘서 이름으로 찾아갈 수 있어.
+- 스프링부트는 `SPRING_DATASOURCE_URL` 같은 환경 변수를 `spring.datasource.url` 설정으로 자동 인식해서 application.yml을 안 고쳐도 돼.
+- `depends_on`에 `service_healthy` 조건을 주면 MySQL이 실제로 접속 가능해진 뒤에 앱이 시작돼. 이게 없으면 MySQL 초기화 중에 앱이 먼저 떠서 연결 실패로 죽는 경우가 많아.
+- `volumes`로 데이터를 따로 저장해야 `docker compose down` 해도 DB 데이터가 안 날아가. 정말 초기화하고 싶을 땐 `docker compose down -v`.
+
+실행은 이렇게.
+
+```bash
+docker compose up -d --build   # 이미지 빌드 + 실행
+docker compose logs -f app     # 앱 로그 보기
+docker compose down            # 전체 중지·삭제
+```
+
+비밀번호는 예시라 yml에 그대로 적었는데, 깃에 올릴 거면 `.env` 파일로 빼고 `.gitignore`에 추가해.
+
+## 자주 쓰는 compose 명령어
+
+| 명령 | 하는 일 |
+|---|---|
+| `docker compose up -d` | 백그라운드로 전체 실행 |
+| `docker compose up -d --build app` | app만 다시 빌드해서 재시작 |
+| `docker compose ps` | 서비스 상태 확인 |
+| `docker compose logs -f db` | DB 로그 실시간 보기 |
+| `docker compose exec db mysql -u demo -p` | DB 컨테이너 안에서 MySQL 접속 |
+| `docker compose restart app` | app만 재시작 |
+| `docker compose down -v` | 전체 삭제 + 볼륨(데이터)까지 삭제 |
+
+## 초기 데이터 넣기
+
+MySQL 공식 이미지는 `/docker-entrypoint-initdb.d/` 폴더에 있는 `.sql` 파일을 **볼륨이 비어 있을 때 처음 한 번** 자동으로 실행해 줘.
+
+```yaml
+  db:
+    image: mysql:8.4
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+```
+
+`db/init/01-schema.sql`, `02-seed.sql`처럼 파일명을 숫자로 시작하면 순서대로 실행돼. 이미 데이터가 있는 볼륨에서는 실행되지 않으니까, 스크립트를 고쳤다면 `docker compose down -v`로 볼륨을 지우고 다시 올려야 반영돼.
+
+## 한글 깨짐 방지
+
+MySQL 기본 설정에서 한글이 `???`로 저장되는 경우가 있어. 이렇게 문자셋을 지정해 두면 안전해.
+
+```yaml
+  db:
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+```
+
+JDBC URL에도 `?characterEncoding=UTF-8&serverTimezone=Asia/Seoul`을 붙여 두면 시간대 문제까지 같이 예방할 수 있어.
+
+### T006 | parents=T005 | type=prev | clue=단서 없음 | intent=적용 질문
+Q: .env로 빼면 yml에는 어떻게 적어?
+A:
+compose 파일과 같은 폴더에 `.env`를 만들고 `${변수명}`으로 참조하면 돼.
+
+```
+# .env
+MYSQL_PASSWORD=demo1234
+MYSQL_ROOT_PASSWORD=root1234
+```
+
+```yaml
+environment:
+  MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+  MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+```
+
+compose는 같은 폴더의 `.env`를 자동으로 읽어. 팀원용으로는 값 없이 키만 적은 `.env.example`을 깃에 올려 두면 어떤 값을 채워야 하는지 알 수 있어.

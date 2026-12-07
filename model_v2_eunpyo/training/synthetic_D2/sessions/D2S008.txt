@@ -1,0 +1,216 @@
+### T001 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: 영어 현재완료 have p.p 언제 쓰는지 하나도 모르겠어ㅠ
+A:
+현재완료는 한마디로 **"과거에 시작된 일이 지금까지 이어지거나, 지금에 영향을 주고 있을 때"** 쓰는 시제야. 과거와 현재를 다리처럼 연결해 준다고 생각하면 돼.
+
+형태는 `have/has + 과거분사(p.p)`야. 주어가 3인칭 단수(he, she, it, 사람 이름 하나)면 has를 써.
+
+현재완료에는 용법이 4가지 있어.
+
+| 용법 | 뜻 | 자주 같이 나오는 말 | 예문 |
+|---|---|---|---|
+| 완료 | 방금/막 ~했다 | just, already, yet | I have just finished my homework. (숙제를 막 끝냈어) |
+| 경험 | ~해 본 적 있다 | ever, never, before, once, twice | I have been to Jeju twice. (제주도에 두 번 가 봤어) |
+| 계속 | (지금까지) 계속 ~해 왔다 | for, since, how long | She has lived in Seoul for 5 years. (서울에 5년째 살고 있어) |
+| 결과 | ~해서 (지금) ~한 상태다 | 특별한 단어 없음 | He has lost his phone. (폰을 잃어버려서 지금 없어) |
+
+어떤 용법이든 공통점은 **"지금"과 관련이 있다**는 거야. 그래서 현재완료 문장을 보면 "그래서 지금은 어떤데?"를 떠올려 보면 이해가 쉬워.
+
+### T002 | parents=T001 | type=prev | clue=단서 없음 | intent=추가 설명
+Q: 과거형이랑 뭐가 달라? I lost my key랑 I have lost my key는 같은 뜻 아니야?
+A:
+우리말로 옮기면 둘 다 "열쇠를 잃어버렸어"라서 헷갈리는 게 당연해. 근데 영어에서는 **지금 상태**를 말하는지가 달라.
+
+- **I lost my key.** (과거형)
+  과거에 잃어버린 사실만 말해. 지금 찾았는지 못 찾았는지는 알 수 없어. "어제 열쇠 잃어버렸었어(그래서 지금은 모름)."
+
+- **I have lost my key.** (현재완료, 결과 용법)
+  잃어버렸고 **그래서 지금도 열쇠가 없다**는 뜻이야. "열쇠 잃어버려서 지금 집에 못 들어가" 같은 느낌.
+
+그래서 친구가 "왜 집에 안 들어가?"라고 물으면 I have lost my key가 더 자연스러워.
+
+### T003 | parents=T002 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: ago랑 같이 쓰면 틀린다는데 왜?
+A:
+ago는 "~전에"라는 뜻으로 **과거의 한 시점을 딱 찍는 말**이야. 현재완료는 과거와 지금을 연결하는 시제라서, 과거 한 시점만 가리키는 말이랑 같이 쓰면 안 맞아.
+
+- ❌ I have lost my key two days ago.
+- ⭕ I lost my key two days ago.
+
+yesterday, last week, in 2020, when I was young 같은 말도 같은 이유로 현재완료랑 못 써.
+
+### T004 | parents=T003 | type=prev | clue=명시적 비교 | intent=추가 설명
+Q: 그럼 for랑 since는 각각 언제 써?
+A:
+둘 다 "계속" 용법에서 쓰는데, 뒤에 오는 말이 달라.
+
+- **for + 기간** (얼마 동안)
+  for 3 years, for two hours, for a long time
+  → I have studied English **for 3 years**. (3년 동안 영어 공부해 왔어)
+
+- **since + 시작 시점** (언제부터)
+  since 2023, since last month, since I was 10
+  → I have studied English **since 2023**. (2023년부터 영어 공부해 왔어)
+
+구분 꿀팁: 뒤에 오는 말 앞에 "~동안"을 붙여서 말이 되면 for, "~부터"를 붙여서 말이 되면 since야.
+
+- 3년 **동안** ✔ → for
+- 2023년 **부터** ✔ → since
+
+since 뒤에는 문장도 올 수 있어. 이때 since 뒤 문장은 과거형이야.
+→ I have lived here **since I was born**. (태어났을 때부터 여기 살아 왔어)
+
+### T005 | parents=T004 | type=prev | clue=단서 없음 | intent=적용 질문
+Q: 문제 풀어볼래 5개만 내줘 for since 들어가는걸로
+A:
+빈칸에 for나 since를 넣어 봐. 답은 맨 아래에 있어.
+
+1. I have lived here ___ 3 years.
+2. She has worked at this hospital ___ 2019.
+3. We have known each other ___ we were kids.
+4. It has rained ___ two days.
+5. They have been friends ___ last summer.
+
+정답: 1 for, 2 since, 3 since, 4 for, 5 since
+
+### T006 | parents=T005 | type=prev | clue=단서 없음 | intent=다시 묻기
+Q: 맨 첫 문제 I have lived here since 3 years 맞지?
+A:
+아쉽지만 거긴 for가 정답이야. 3 years는 "3년 동안"이라는 **기간**이라서 for를 써야 해. since 3 years라고 하면 "3년부터"가 돼서 말이 안 돼. 만약 since를 쓰고 싶으면 since 2023처럼 시작 시점을 넣어야 해.
+
+### T007 | parents=T006 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 아 for구나ㅋㅋ 헷갈렸다
+A:
+처음엔 다들 헷갈려! "동안이면 for, 부터면 since"만 기억하면 금방 익숙해질 거야.
+
+### T008 | parents=T002 | type=back | clue=키워드 | intent=추가 설명
+Q: lost my key 예문에서 have lost면 지금도 열쇠가 없는 거라고 했잖아 그럼 찾았으면 어떻게 말해?
+A:
+찾았으면 현재완료 결과 용법은 더 이상 못 써. 지금 상태가 "열쇠 없음"이 아니니까. 이렇게 말하면 돼.
+
+- I lost my key, but I found it. (열쇠 잃어버렸었는데 찾았어)
+- I have found my key! (열쇠 찾았어! → 찾아서 지금 갖고 있다는 결과 용법)
+
+두 번째 문장처럼, 찾은 결과가 지금 이어진다면 이번엔 found 쪽을 현재완료로 쓸 수 있어. "지금 상태가 어떤지"를 기준으로 고르면 돼.
+
+### T009 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: 수학 일차함수 기울기 구하는 공식 알려줘
+A:
+일차함수 y = ax + b에서 **기울기는 a**야. x가 1만큼 늘 때 y가 얼마나 변하는지를 나타내.
+
+점 (x₁, y₁), (x₂, y₂)를 지나는 직선의 기울기는 이렇게 구해.
+
+**기울기 = (y의 변화량) / (x의 변화량) = (y₂ − y₁) / (x₂ − x₁)**
+
+예를 들어 (1, 2)와 (3, 8)을 지나면 (8 − 2) / (3 − 1) = 6 / 2 = **3**이야.
+
+주의할 점: 분자와 분모에서 빼는 순서를 똑같이 맞춰야 해. 위에서 y₂ − y₁을 했으면 아래도 x₂ − x₁. 순서가 섞이면 부호가 반대로 나와.
+
+### T010 | parents=T009 | type=prev | clue=단서 없음 | intent=적용 질문
+Q: (2,3)이랑 (5,9) 지나는 직선 식까지 구해줘
+A:
+**1단계: 기울기**
+a = (9 − 3) / (5 − 2) = 6 / 3 = 2
+
+**2단계: y절편 b 구하기**
+y = 2x + b에 (2, 3)을 넣으면
+3 = 2 × 2 + b → 3 = 4 + b → b = −1
+
+**답: y = 2x − 1**
+
+검산: (5, 9)를 넣으면 2 × 5 − 1 = 9 ✔ 맞아. 시험에서는 마지막에 나머지 한 점을 꼭 넣어서 검산하는 습관을 들이면 실수를 잡을 수 있어.
+
+### T011 | parents=T001 | type=back | clue=되돌아가는 말 | intent=추가 설명
+Q: 처음에 물어본 현재완료 용법 4개 시험에 나온대 외우는 꿀팁 있어?
+A:
+앞글자를 따서 **"완경계결"**로 외우는 사람이 많아. "완벽한 경계 결정" 이렇게 문장으로 만들어도 돼.
+
+그리고 각 용법의 **단짝 단어**를 묶어서 외우면 문제 풀 때 바로 써먹을 수 있어.
+
+- **완료** = just, already, yet ("막, 이미, 아직")
+- **경험** = ever, never, before, 횟수(once, twice, ~times)
+- **계속** = for, since, how long
+- **결과** = 단짝 단어 없음 → go, lose, leave, buy처럼 "그래서 지금 ~하다"가 되는 동사
+
+시험 문제는 보통 "다음 중 용법이 다른 하나는?" 형태로 나오니까, 문장에서 단짝 단어부터 찾아서 동그라미 치고, 없으면 결과로 의심해 보는 순서로 풀면 돼.
+
+### T012 | parents=T011 | type=prev | clue=지시어 | intent=심화 질문
+Q: 이거 계속 용법이랑 경험 용법이 제일 헷갈리는데 문제에서 어떻게 구분해?
+A:
+시험에서 제일 많이 틀리는 조합이라 따로 정리해 줄게.
+
+## 핵심 기준: "지금도 그러고 있어?"
+
+- **계속**: 과거에 시작해서 **지금도 계속되는 중**이야.
+- **경험**: 과거에 **한 번이라도 해 본 적**이 있는지만 말해. 지금 하고 있는지는 상관없어.
+
+## 단서 단어로 구분하기
+
+| 단서 | 용법 |
+|---|---|
+| for 기간, since 시점, how long | 계속 |
+| ever, never, before, once, twice, ~times | 경험 |
+
+예문으로 보면:
+- I **have lived** in Busan **for 10 years**. → 계속 (지금도 부산에 살아)
+- I **have lived** in Busan **before**. → 경험 (부산에 살아 본 적 있어. 지금은 아닐 수도)
+
+동사가 똑같이 have lived인데 뒤에 붙은 단어 하나로 용법이 달라지지? 그래서 동사보다 **뒤에 붙은 단어를 먼저 보는 게** 요령이야.
+
+## 단서 단어가 없을 때
+
+문장 뜻을 우리말로 바꿔 봐.
+
+- "~해 왔다, ~째 ~하고 있다"가 자연스러우면 → 계속
+- "~해 본 적 있다"가 자연스러우면 → 경험
+
+예: I have known her since I was little.
+→ "어릴 때부터 그녀를 알아 왔다" ✔ → 계속
+
+예: Have you seen the movie?
+→ "그 영화 본 적 있어?" ✔ → 경험
+
+## 함정 문제
+
+**have been to vs have gone to**
+- He **has been to** Japan. → 일본에 가 본 적 있다 (경험)
+- He **has gone to** Japan. → 일본에 가 버렸다, 그래서 지금 여기 없다 (결과)
+
+이 조합은 거의 매 시험에 나오니까 꼭 외워 둬. 그리고 has gone to는 "지금 여기 없다"는 뜻이라 주어로 I나 you는 거의 안 써. 내가 여기서 말하고 있는데 "나는 가 버려서 여기 없어"라고 하면 이상하잖아.
+
+**how long 의문문**
+- How long have you lived here? → 기간을 묻는 거라 무조건 계속
+- 대답도 For three years. 또는 Since 2022.처럼 for/since로 해.
+
+**never가 나오면**
+- I have never eaten sushi. → 경험 (먹어 본 적이 없다)
+- never는 "한 번도 ~해 본 적 없다"는 경험의 부정이야. 계속 용법이랑 헷갈리지 마.
+
+## 마지막 체크 순서
+
+1. for / since / how long 있나? → 계속
+2. ever / never / before / 횟수 있나? → 경험
+3. just / already / yet 있나? → 완료
+4. 아무것도 없으면 우리말로 해석해서 "그래서 지금 ~하다"가 되면 결과
+
+이 순서대로만 보면 대부분 문제는 풀려.
+
+## 연습 문제
+
+용법을 맞혀 봐. 답은 아래에 있어.
+
+1. I have never seen snow.
+2. She has worked here since 2020.
+3. They have already eaten lunch.
+4. My brother has gone to Canada.
+5. How many times have you visited Busan?
+6. We have known each other for ten years.
+
+정답: 1 경험(never), 2 계속(since), 3 완료(already), 4 결과(has gone to), 5 경험(횟수), 6 계속(for)
+
+5번처럼 How many times가 나오면 횟수를 묻는 거라서 경험이야. How long(계속)이랑 헷갈리지 않게 의문사까지 같이 봐.
+
+### T013 | parents=T012 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: ㄳ 내일 시험 잘 볼게
+A:
+응원할게! 단짝 단어부터 찾는 순서만 기억하면 충분히 잘 볼 수 있을 거야. 화이팅!

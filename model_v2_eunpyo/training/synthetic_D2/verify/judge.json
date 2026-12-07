@@ -1,0 +1,3338 @@
+[
+ {
+  "session_id": "D2S001",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "내림차순·상위3 추가 요청"
+ },
+ {
+  "session_id": "D2S001",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "상위3 코드 동작 확인 감사"
+ },
+ {
+  "session_id": "D2S001",
+  "turn_id": "T004",
+  "parents": [
+   "T002"
+  ],
+  "reason": "'방금 코드'=T002 코드"
+ },
+ {
+  "session_id": "D2S001",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "마이너스 부호 방식 반문"
+ },
+ {
+  "session_id": "D2S001",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "itemgetter는 T001 소개"
+ },
+ {
+  "session_id": "D2S001",
+  "turn_id": "T007",
+  "parents": [
+   "T006",
+   "T002"
+  ],
+  "reason": "속도+상위3 명시 결합"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "FALSE 인수 이유"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "FALSE로 바꿨더니 #N/A"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "원인 중 공백 선택"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "TRIM으로 해결 감사"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T006",
+  "parents": [
+   "T004"
+  ],
+  "reason": "TRIM으로 안 지워짐"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T007",
+  "parents": [
+   "T001"
+  ],
+  "reason": "VLOOKUP 명부 구조 한계"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "'그거'=XLOOKUP"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T009",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 질문: 연말정산"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "25% 문턱 계산"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "문턱 전후 카드 전략"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T012",
+  "parents": [
+   "T009"
+  ],
+  "reason": "'아까 25%' 최초 언급"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T013",
+  "parents": [
+   "T003"
+  ],
+  "reason": "아까 #N/A 원인 중 형식"
+ },
+ {
+  "session_id": "D2S002",
+  "turn_id": "T014",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "세션 전체 마무리 인사"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "T001의 캘빈회로 심화"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "RuBP 재생 이유"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "이해 확인"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T005",
+  "parents": [
+   "T002"
+  ],
+  "reason": "루비스코는 T002 소개"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "'그 문제'=광호흡"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T007",
+  "parents": [
+   "T005",
+   "T006"
+  ],
+  "reason": "광호흡+C4 명시 결합"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T008",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 명반응 물 분해"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "산소 출처 실험"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T010",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 조건부확률"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "공 꺼내기 예시"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "'이게' 분모 P(B)"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T013",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 문제: 질병 검사"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T014",
+  "parents": [
+   "T013"
+  ],
+  "reason": "분모 거짓양성 반문"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "유병률 착오 인정"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T016",
+  "parents": [
+   "T009"
+  ],
+  "reason": "산소 동위원소 실험 말고"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T017",
+  "parents": [
+   "T016"
+  ],
+  "reason": "14C 위험성"
+ },
+ {
+  "session_id": "D2S003",
+  "turn_id": "T018",
+  "parents": [
+   "T011",
+   "T013"
+  ],
+  "reason": "공 문제+질병 문제 비교"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "구글 포토 원본 삭제?"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "백업 완료 확인 위치"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "구글포토 백업 흐름 연속"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "설명 감사"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "T001 케이블 방법"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "연결 후 안 보임"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "이제 보임, 폴더 질문"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T009",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "그건 그렇고: 무릎"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "다리 펴기 운동 횟수"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T011",
+  "parents": [
+   "T009"
+  ],
+  "reason": "아까 운동 목록 걷기"
+ },
+ {
+  "session_id": "D2S004",
+  "turn_id": "T012",
+  "parents": [
+   "T004",
+   "T006"
+  ],
+  "reason": "15기가+컴퓨터 결합"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "값 다양한 컬럼=카디널리티"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "status 5개 값 사례"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T004",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "복합 인덱스 순서 새 질문"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "레프트모스트 규칙 반문"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "스킵 스캔 반응"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T007",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "EXPLAIN type 새 질문"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "EXPLAIN Extra 이어감"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "'이거' filesort"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T010",
+  "parents": [
+   "T002"
+  ],
+  "reason": "아까 카디널리티 얘기"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T011",
+  "parents": [
+   "T005"
+  ],
+  "reason": "스킵 스캔 8.0.13"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T012",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 건데: 깃 전략"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "develop 필요 여부"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T014",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "PR 승인 수, 자체완결"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T015",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "머지 방식, 자체완결"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "스쿼시 선택"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T017",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "rebase: T015/T016 모호"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T018",
+  "parents": [
+   "T004",
+   "T009"
+  ],
+  "reason": "복합순서+ORDER BY 결합"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T019",
+  "parents": [
+   "T018"
+  ],
+  "reason": "'그거' INSERT 비용"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T020",
+  "parents": [
+   "T013"
+  ],
+  "reason": "develop 없이 main"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T021",
+  "parents": [
+   "T020"
+  ],
+  "reason": "시연 배포에 태그"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T022",
+  "parents": [
+   "T021"
+  ],
+  "reason": "태그 설명 감사"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T023",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 자기소개"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T024",
+  "parents": [
+   "T023"
+  ],
+  "reason": "주문 API로 예시"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T025",
+  "parents": [
+   "T024"
+  ],
+  "reason": "40초로 줄이기"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T026",
+  "parents": [
+   "T025"
+  ],
+  "reason": "자소개 속 인덱스 꼬리질문"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T027",
+  "parents": [
+   "T026",
+   "T009"
+  ],
+  "reason": "꼬리답변+단일인덱스 사례"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T028",
+  "parents": [
+   "T025"
+  ],
+  "reason": "1초→50ms 수치"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T029",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 B-Tree 설명"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T030",
+  "parents": [
+   "T029"
+  ],
+  "reason": "B vs B+Tree"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T031",
+  "parents": [
+   "T014"
+  ],
+  "reason": "PR 승인 1명 규칙"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T032",
+  "parents": [
+   "T031"
+  ],
+  "reason": "협업 질문 이어감"
+ },
+ {
+  "session_id": "D2S005",
+  "turn_id": "T033",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "세션 전체 마무리 인사"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "정규성 전제 적용"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "그것 대신 Mann-Whitney"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "R에서 wilcox.test 경고"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T005",
+  "parents": [
+   "T003"
+  ],
+  "reason": "중앙값식 설명 반박"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 등분산 가정"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "Welch 시 효과크기"
+ },
+ {
+  "session_id": "D2S006",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "설명 감사"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "소금물 담그는 시간"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T003",
+  "parents": [
+   "T001"
+  ],
+  "reason": "굽는 법을 에어프라이어로"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "오늘 해보겠다"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T005",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'확인해 봐' 이어 익힘확인"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "온도계 없으면"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T007",
+  "parents": [
+   "T001"
+  ],
+  "reason": "요거트·소금물 T001 제시"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "요거트 양념 레시피"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "레시피 2kg 냉동"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T010",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "그건 그렇고: 전기요금"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "원룸 전기 소비원"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "방금 말한 밥솥 보온"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T013",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "멀티탭: T011/T012/ROOT"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T014",
+  "parents": [
+   "T010"
+  ],
+  "reason": "아까 여름 구간"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T015",
+  "parents": [
+   "T008",
+   "T009"
+  ],
+  "reason": "레시피+냉동 명시 결합"
+ },
+ {
+  "session_id": "D2S007",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "답변 감사"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "과거형과 차이"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "ago와 현재완료"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "그럼 for/since"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "for since 문제 요청"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "맨 첫 문제"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "for 정답 인정"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T008",
+  "parents": [
+   "T002"
+  ],
+  "reason": "lost my key 예문"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T009",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 일차함수"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "직선 식 구하기"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T011",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 용법 4개"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "'이거' 계속vs경험"
+ },
+ {
+  "session_id": "D2S008",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "감사, 시험 다짐"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "마운트 1회인데 2번 출력"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "StrictMode fetch 2번"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "T003 Abort 예시"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T005",
+  "parents": [
+   "T001"
+  ],
+  "reason": "Object.is는 T001 언급"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "새 객체 원인 이해"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T007",
+  "parents": [
+   "T005"
+  ],
+  "reason": "useMemo는 T005 제안"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "eslint-disable 주석"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T009",
+  "parents": [
+   "T003"
+  ],
+  "reason": "아까 fetch Abort 예시"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "디바운스 부분 훅화"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "useDebounce cleanup"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T012",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "주제 바꿈: 사과 메일"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "방금 초안 간결하게"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T014",
+  "parents": [
+   "T013"
+  ],
+  "reason": "간결한 메일 완성본"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "해당 문장 T014에만"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "대체 표현 반응"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T017",
+  "parents": [
+   "T003"
+  ],
+  "reason": "아까 프로덕션 1회"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T018",
+  "parents": [
+   "T017"
+  ],
+  "reason": "React Query T017 언급"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T019",
+  "parents": [
+   "T010",
+   "T018"
+  ],
+  "reason": "useDebounce+RQ 결합"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T020",
+  "parents": [
+   "T001"
+  ],
+  "reason": "빈 배열 마운트 1회"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T021",
+  "parents": [
+   "T020"
+  ],
+  "reason": "interval 최신값 ref"
+ },
+ {
+  "session_id": "D2S009",
+  "turn_id": "T022",
+  "parents": [
+   "T021"
+  ],
+  "reason": "ref 적용 감사"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "파리→로마 이동수단"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "저가항공 수하물"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "20인치 캐리어"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "옵션 추가 결정"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "일정 속 루브르"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "모나리자 혼잡 시간"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T008",
+  "parents": [
+   "T006"
+  ],
+  "reason": "반나절 동선"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T009",
+  "parents": [
+   "T001"
+  ],
+  "reason": "일정 속 콜로세움"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "포로·팔라티노 시간"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "'거기' 그늘·더위"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "11월 로마 옷차림"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T013",
+  "parents": [
+   "T002"
+  ],
+  "reason": "아까 기차 11시간"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T014",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 얘기: 카드 결제"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "원화 결제 취소"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T016",
+  "parents": [
+   "T014"
+  ],
+  "reason": "해외결제 수수료 이어감"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T017",
+  "parents": [
+   "T016"
+  ],
+  "reason": "카드 선택 이어 트래블"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T018",
+  "parents": [
+   "T017"
+  ],
+  "reason": "트래블 카드 만들기"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T019",
+  "parents": [
+   "T017"
+  ],
+  "reason": "그래도 현금"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T020",
+  "parents": [
+   "T019"
+  ],
+  "reason": "유로 현금 환전처"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T021",
+  "parents": [
+   "T016",
+   "T017"
+  ],
+  "reason": "두 카드 결합"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T022",
+  "parents": [
+   "T007"
+  ],
+  "reason": "모나리자 오픈런"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T023",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "뮤지엄패스: T022?ROOT?"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T024",
+  "parents": [
+   "T023"
+  ],
+  "reason": "'그게' 오르세 포함"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T025",
+  "parents": [
+   "T024"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T026",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 야경 촬영"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T027",
+  "parents": [
+   "T026"
+  ],
+  "reason": "야간 모드 숫자"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T028",
+  "parents": [
+   "T027"
+  ],
+  "reason": "삼각대 없을 때"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T029",
+  "parents": [
+   "T026"
+  ],
+  "reason": "야경 화질 RAW"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T030",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 일정에 야경"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T031",
+  "parents": [
+   "T030"
+  ],
+  "reason": "에펠탑 반짝임 시각"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T032",
+  "parents": [
+   "T031",
+   "T028"
+  ],
+  "reason": "정각 반짝+삼각대 없이"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T033",
+  "parents": [
+   "T003"
+  ],
+  "reason": "저가항공 작은 가방"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T034",
+  "parents": [
+   "T033"
+  ],
+  "reason": "그럼 우선탑승vs위탁"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T035",
+  "parents": [
+   "T020"
+  ],
+  "reason": "공항 환전소 비싸다"
+ },
+ {
+  "session_id": "D2S010",
+  "turn_id": "T036",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "세션 전체 마무리 인사"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "출근 전 산책 효과"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "20분 산책도 의미?"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "노즈워크 장난감"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "주문 결정"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "T001 외출 신호 훈련"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "'그거' 연습 횟수"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T008",
+  "parents": [
+   "T006"
+  ],
+  "reason": "훈련 중 인사"
+ },
+ {
+  "session_id": "D2S011",
+  "turn_id": "T009",
+  "parents": [
+   "T003",
+   "T006"
+  ],
+  "reason": "산책+신호훈련 결합"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "한국도 금리 인상 시"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "경기 둔화와 판단"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'그 부분' 가계부채"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "연결 이해"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "수출·약세 T001 언급"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "그럼 고환율 전체"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T008",
+  "parents": [
+   "T006"
+  ],
+  "reason": "수출 유리 반문"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T009",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "그건 그렇고: 전세"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "전입신고 시점"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T011",
+  "parents": [
+   "T009"
+  ],
+  "reason": "근저당 T009 언급"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "근저당 위험 비율"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "'이게' 보증보험"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T014",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "T003+전세 쪽 턴 모호"
+ },
+ {
+  "session_id": "D2S012",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "연결된 설명 감사"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "컬럼명 불일치"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "합친 결과 날짜"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "다른 날짜 형식"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "변환 성공"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T006",
+  "parents": [
+   "T004"
+  ],
+  "reason": "날짜 변환 후 월합계"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "지점×월 피벗"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "'이거' 엑셀 저장"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T009",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 파일 합칠 때"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "합치기 속도 문제"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "parquet 엑셀 호환"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T012",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 헬스"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "벤치 증량"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T014",
+  "parents": [
+   "T013"
+  ],
+  "reason": "반복 수 정체"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "감사"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T016",
+  "parents": [
+   "T014"
+  ],
+  "reason": "디로딩 T014 제시"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T017",
+  "parents": [
+   "T006"
+  ],
+  "reason": "월별 합계 표"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T018",
+  "parents": [
+   "T017"
+  ],
+  "reason": "증감률 inf"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T019",
+  "parents": [
+   "T007",
+   "T017"
+  ],
+  "reason": "피벗+증감률 결합"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T020",
+  "parents": [
+   "T019"
+  ],
+  "reason": "두 표 시트 저장"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T021",
+  "parents": [
+   "T012"
+  ],
+  "reason": "3분할 하체 날"
+ },
+ {
+  "session_id": "D2S013",
+  "turn_id": "T022",
+  "parents": [
+   "T021"
+  ],
+  "reason": "하체날 다짐"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "측정 팔"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "측정 횟수"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "아침 측정과 커피"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "커피 후 측정 인정"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "짠 음식 줄이기 언급"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "김치·된장 줄이기"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "저염 간장"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T009",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 질문: 카톡"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "방금 알려준 것"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "최대 글씨 잘림"
+ },
+ {
+  "session_id": "D2S014",
+  "turn_id": "T012",
+  "parents": [
+   "T003"
+  ],
+  "reason": "아까 아침저녁 측정"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "연구 배경 통계"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "통계 출처 혼용"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T004",
+  "parents": [
+   "T001"
+  ],
+  "reason": "목적·문제 T001 구조"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "연구 문제 예시"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "'이게' 가설화"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "측정 도구 언급 이어"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "PSQI 한국어판"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T010",
+  "parents": [
+   "T001"
+  ],
+  "reason": "서론 구조의 연구 공백"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "선행연구 표"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T012",
+  "parents": [
+   "T010"
+  ],
+  "reason": "'몇 편' T010 언급"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "아까 20~40편"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T014",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 질문: LaTeX"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "tabularx 열 너비"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T016",
+  "parents": [
+   "T014"
+  ],
+  "reason": "캡션 위치"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T017",
+  "parents": [
+   "T014"
+  ],
+  "reason": "T014 코드가 booktabs"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T018",
+  "parents": [
+   "T017"
+  ],
+  "reason": "세로선 제거"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T019",
+  "parents": [
+   "T014"
+  ],
+  "reason": "표 페이지 넘김"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T020",
+  "parents": [
+   "T019"
+  ],
+  "reason": "계속 머리줄"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T021",
+  "parents": [
+   "T008"
+  ],
+  "reason": "PSQI 5점 기준"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T022",
+  "parents": [
+   "T021"
+  ],
+  "reason": "Buysse APA"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T023",
+  "parents": [
+   "T014"
+  ],
+  "reason": "아까 resizebox"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T024",
+  "parents": [
+   "T023"
+  ],
+  "reason": "그럼 small"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T025",
+  "parents": [
+   "T011",
+   "T019"
+  ],
+  "reason": "열 구성+longtable"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T026",
+  "parents": [
+   "T025"
+  ],
+  "reason": "코드 적용"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T027",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 내 수면"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T028",
+  "parents": [
+   "T027"
+  ],
+  "reason": "멜라토닌"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T029",
+  "parents": [
+   "T027"
+  ],
+  "reason": "당긴 것 주말 늦잠"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T030",
+  "parents": [
+   "T029"
+  ],
+  "reason": "낮잠 이어감"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T031",
+  "parents": [
+   "T030"
+  ],
+  "reason": "낮잠 2시간 고백"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T032",
+  "parents": [
+   "T006",
+   "T027"
+  ],
+  "reason": "가설+패턴 당기기"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T033",
+  "parents": [
+   "T032"
+  ],
+  "reason": "블루라이트 필터"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T034",
+  "parents": [
+   "T004"
+  ],
+  "reason": "연구 목적 문단"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T035",
+  "parents": [
+   "T001"
+  ],
+  "reason": "의의 T001 언급"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T036",
+  "parents": [
+   "T035"
+  ],
+  "reason": "한계는 결론?"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T037",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 서론 구조"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T038",
+  "parents": [
+   "T037"
+  ],
+  "reason": "서론 분량"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T039",
+  "parents": [
+   "T037"
+  ],
+  "reason": "개요의 문제+가설"
+ },
+ {
+  "session_id": "D2S015",
+  "turn_id": "T040",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "세션 전체 마무리 인사"
+ },
+ {
+  "session_id": "D2S016",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "jar 빌드 통합"
+ },
+ {
+  "session_id": "D2S016",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "'이거' 빌드 컨텍스트"
+ },
+ {
+  "session_id": "D2S016",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "빌드 빨라짐"
+ },
+ {
+  "session_id": "D2S016",
+  "turn_id": "T005",
+  "parents": [
+   "T001"
+  ],
+  "reason": "DB 연결 실패 T001"
+ },
+ {
+  "session_id": "D2S016",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": ".env 참조"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "여전론 T001 언급"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "여전론과 비교"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'그거' 서술형"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "감사"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "박제가 우물 T001"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "정책 미반영 이유"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T008",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "그건 그렇고: 진로"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "물리 약해도 전자공"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "물리 보충 순서"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T011",
+  "parents": [
+   "T001"
+  ],
+  "reason": "아까 실학 국학 발해고"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "남북국 의미"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T013",
+  "parents": [
+   "T007",
+   "T012"
+  ],
+  "reason": "미반영+남북국 결합"
+ },
+ {
+  "session_id": "D2S017",
+  "turn_id": "T014",
+  "parents": [
+   "T013"
+  ],
+  "reason": "외워가겠다"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "환헤지 T001 언급"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "헤지 비용"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T005",
+  "parents": [
+   "T001"
+  ],
+  "reason": "ISA T001 언급"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "'그거' 3년 후"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "중도 자금 필요"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T008",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 중고차"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "카히스토리 금액"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "'거기서' 프레임"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "혼자 가면 안 됨"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T012",
+  "parents": [
+   "T008"
+  ],
+  "reason": "보험료 T008 언급"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "자차 보험"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T014",
+  "parents": [
+   "T001",
+   "T012"
+  ],
+  "reason": "보험료+ETF 50만 결합"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "30만원으로 줄이면"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "세액공제 금액"
+ },
+ {
+  "session_id": "D2S018",
+  "turn_id": "T017",
+  "parents": [
+   "T016"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "파트5 예시"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "예시 지어내기"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "만능 경험 반응"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T005",
+  "parents": [
+   "T001"
+  ],
+  "reason": "녹음 체크리스트 T001"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "방금 표현 파트3"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T007",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 얘기: 이사"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T008",
+  "parents": [
+   "T007"
+  ],
+  "reason": "도시가스 T007 언급"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "이전 집 가스"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T010",
+  "parents": [
+   "T001",
+   "T005"
+  ],
+  "reason": "토스 계획+uh um"
+ },
+ {
+  "session_id": "D2S019",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "감사"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "핵심 요약 요청사항"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T003",
+  "parents": [
+   "T001"
+  ],
+  "reason": "원인 슬라이드 3장"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'이거' 엑셀 강조색"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "막대 클릭 반응"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T006",
+  "parents": [
+   "T004"
+  ],
+  "reason": "강조 색 고르기"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T007",
+  "parents": [
+   "T001"
+  ],
+  "reason": "질문 대비 부록 T001"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T008",
+  "parents": [
+   "T001"
+  ],
+  "reason": "아까 데이터·해석·시사점"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "발표 흐름 끊김"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T010",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "리허설: 출처 턴 없음"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T011",
+  "parents": [
+   "T006",
+   "T007"
+  ],
+  "reason": "정의 슬라이드+강조색"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T013",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "그건 그렇고: 육아휴직"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T014",
+  "parents": [
+   "T013"
+  ],
+  "reason": "거절 걱정"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "인수인계 T014 언급"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "'그게' 조기 휴가"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T017",
+  "parents": [
+   "T016"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T018",
+  "parents": [
+   "T013"
+  ],
+  "reason": "특례 T013 언급"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T019",
+  "parents": [
+   "T018"
+  ],
+  "reason": "순차 사용 계획"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T020",
+  "parents": [
+   "T014"
+  ],
+  "reason": "앞서 거절 신고"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T021",
+  "parents": [
+   "T014"
+  ],
+  "reason": "불이익 T014 언급"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T022",
+  "parents": [
+   "T021"
+  ],
+  "reason": "감사"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T023",
+  "parents": [
+   "T019"
+  ],
+  "reason": "순차 계획 달력"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T024",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 캠핑"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T025",
+  "parents": [
+   "T024"
+  ],
+  "reason": "컴포트 T024 언급"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T026",
+  "parents": [
+   "T025"
+  ],
+  "reason": "얇은 침낭과 매트"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T027",
+  "parents": [
+   "T026"
+  ],
+  "reason": "방금 R값"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T028",
+  "parents": [
+   "T027"
+  ],
+  "reason": "매트 결심"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T029",
+  "parents": [
+   "T024"
+  ],
+  "reason": "원터치 T024 언급"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T030",
+  "parents": [
+   "T024"
+  ],
+  "reason": "첫 캠핑 체크리스트"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T031",
+  "parents": [
+   "T025",
+   "T029"
+  ],
+  "reason": "침낭 온도+텐트 종류"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T032",
+  "parents": [
+   "T024",
+   "T031"
+  ],
+  "reason": "예산표+그럼 침낭"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T033",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 임원 핵심 요약"
+ },
+ {
+  "session_id": "D2S020",
+  "turn_id": "T034",
+  "parents": [
+   "T033"
+  ],
+  "reason": "범위로 쓰기 수용"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "존 2 T001 언급"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "220-나이 오차"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "대화 테스트 선택"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T005",
+  "parents": [
+   "T001"
+  ],
+  "reason": "8주 계획 중 무릎"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T006",
+  "parents": [
+   "T005"
+  ],
+  "reason": "장경인대 폼롤러"
+ },
+ {
+  "session_id": "D2S021",
+  "turn_id": "T007",
+  "parents": [
+   "T001",
+   "T002"
+  ],
+  "reason": "존 2+8주 계획 결합"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "충돌 해결 T001 언급"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "로드 팩터 T002 언급"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'그거' 자바 0.75"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "절충값 이해"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T006",
+  "parents": [
+   "T004"
+  ],
+  "reason": "8개 몰림 T004 언급"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "트리화 조건 반박"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T008",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 나머지 연산"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "근데 2의 거듭제곱"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T010",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 얘기: 장학금"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T011",
+  "parents": [
+   "T010"
+  ],
+  "reason": "지원 구간"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T012",
+  "parents": [
+   "T010"
+  ],
+  "reason": "가구원 T010 언급"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "'이게' 기한"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T014",
+  "parents": [
+   "T003"
+  ],
+  "reason": "자료구조 복귀, 리사이징"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T015",
+  "parents": [
+   "T014"
+  ],
+  "reason": "파이썬 dict 방식"
+ },
+ {
+  "session_id": "D2S022",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "언어별 구현 반응"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "관계형 장점"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "롤업 T002 언급"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'이거' 가중 진행률"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "수식 반응"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "보드·담당자 T001"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T007",
+  "parents": [
+   "T003"
+  ],
+  "reason": "아까 롤업 체크"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T008",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 와인"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "레드 온도"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "남은 와인 보관"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T011",
+  "parents": [
+   "T008"
+  ],
+  "reason": "피노·말벡 T008"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T012",
+  "parents": [
+   "T002"
+  ],
+  "reason": "다시 노션 관계형"
+ },
+ {
+  "session_id": "D2S023",
+  "turn_id": "T013",
+  "parents": [
+   "T012"
+  ],
+  "reason": "세팅 마무리"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "닭고기 대체 단백질"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "두부 보관"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "냉동 영양 반박"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "얼려 먹기 결심"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T006",
+  "parents": [
+   "T004"
+  ],
+  "reason": "얼린 두부 개념 T004"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T007",
+  "parents": [
+   "T001"
+  ],
+  "reason": "도시락 계획의 용기"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T008",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "그건 그렇고: 노트북"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T009",
+  "parents": [
+   "T008"
+  ],
+  "reason": "램 T008 언급"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "방금 영상 과제"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T011",
+  "parents": [
+   "T001",
+   "T008"
+  ],
+  "reason": "할부+식비 결합"
+ },
+ {
+  "session_id": "D2S024",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "감사, 장보기"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T002",
+  "parents": [
+   "T001"
+  ],
+  "reason": "일정에서 오름 제외"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T003",
+  "parents": [
+   "T002"
+  ],
+  "reason": "평탄한 숲길"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T004",
+  "parents": [
+   "T003"
+  ],
+  "reason": "'거기' 절물"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T005",
+  "parents": [
+   "T004"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T006",
+  "parents": [
+   "T001"
+  ],
+  "reason": "이튿날 흑돼지 T001"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T007",
+  "parents": [
+   "T006"
+  ],
+  "reason": "웨이팅 줄이기"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T008",
+  "parents": [
+   "T001"
+  ],
+  "reason": "렌터카 1층 반박"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T009",
+  "parents": [
+   "T001"
+  ],
+  "reason": "완전자차 T001 언급"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T010",
+  "parents": [
+   "T009"
+  ],
+  "reason": "'이거' 추가 운전자"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T011",
+  "parents": [
+   "T002",
+   "T007"
+  ],
+  "reason": "무릎+웨이팅 결합"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T012",
+  "parents": [
+   "T011"
+  ],
+  "reason": "반응"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T013",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "다른 얘기: 크롤링"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T014",
+  "parents": [
+   "T013"
+  ],
+  "reason": "User-Agent T013"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T015",
+  "parents": [
+   "T013"
+  ],
+  "reason": "T013 코드 페이지 반복"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T016",
+  "parents": [
+   "T015"
+  ],
+  "reason": "0.1초 T015 코드"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T017",
+  "parents": [
+   "T016"
+  ],
+  "reason": "간격 늘리기"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T018",
+  "parents": [
+   "T015"
+  ],
+  "reason": "all_articles 저장"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T019",
+  "parents": [
+   "T013"
+  ],
+  "reason": "requests 빈 목록"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T020",
+  "parents": [
+   "T013"
+  ],
+  "reason": "아까 첫 코드 select"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T021",
+  "parents": [
+   "T020"
+  ],
+  "reason": "바뀌는 class"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T022",
+  "parents": [
+   "T021"
+  ],
+  "reason": "개발자 도구 반응"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T023",
+  "parents": [
+   "T001"
+  ],
+  "reason": "처음 제주 일정"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T024",
+  "parents": [
+   "ROOT"
+  ],
+  "reason": "새 주제: 가족 모임"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T025",
+  "parents": [
+   "T024"
+  ],
+  "reason": "갈비찜 전날"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T026",
+  "parents": [
+   "T024"
+  ],
+  "reason": "잡채 T024 메뉴"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T027",
+  "parents": [
+   "T026"
+  ],
+  "reason": "포인트 이해"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T028",
+  "parents": [
+   "T024"
+  ],
+  "reason": "메뉴 장보기 목록"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T029",
+  "parents": [
+   "T028"
+  ],
+  "reason": "예상 비용"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T030",
+  "parents": [
+   "T025",
+   "T026"
+  ],
+  "reason": "갈비찜+잡채 시각"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T031",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "설거지: 출처 턴 없음"
+ },
+ {
+  "session_id": "D2S025",
+  "turn_id": "T032",
+  "parents": [
+   "UNSURE"
+  ],
+  "reason": "세션 전체 마무리 인사"
+ }
+]

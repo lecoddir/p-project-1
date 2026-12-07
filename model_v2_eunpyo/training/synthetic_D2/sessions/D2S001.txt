@@ -1,0 +1,176 @@
+### T001 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: 파이썬에서 딕셔너리를 값 기준으로 정렬하려면 어떻게 해? 키 기준은 sorted로 되던데
+A:
+딕셔너리 자체는 순서를 바꾸는 메서드가 없어서, `items()`로 (키, 값) 쌍을 꺼낸 다음 `sorted()`에 정렬 기준을 넘겨주면 돼.
+
+```python
+scores = {"민수": 82, "지영": 95, "현우": 77, "서연": 88}
+
+# 1) lambda로 값(두 번째 원소) 기준 정렬
+by_value = sorted(scores.items(), key=lambda kv: kv[1])
+print(by_value)
+# [('현우', 77), ('민수', 82), ('서연', 88), ('지영', 95)]
+
+# 2) operator.itemgetter 사용
+from operator import itemgetter
+by_value2 = sorted(scores.items(), key=itemgetter(1))
+
+# 3) 다시 딕셔너리로 만들기 (3.7+ 에서는 삽입 순서 유지)
+sorted_dict = dict(by_value)
+```
+
+포인트는 세 가지야.
+
+- `sorted()`는 원본을 건드리지 않고 **새 리스트**를 돌려줘.
+- `key`에는 "각 원소에서 무엇을 비교할지"를 돌려주는 함수를 넣어. `kv[1]`이 값이야.
+- 파이썬 3.7부터 dict는 넣은 순서를 기억하니까 `dict(...)`로 감싸면 정렬된 순서가 그대로 유지돼.
+
+`itemgetter(1)`은 `lambda kv: kv[1]`이랑 결과는 똑같고, 표준 라이브러리 함수라 조금 더 짧게 쓸 수 있어.
+
+### 자주 쓰는 변형들
+
+**키만 정렬된 순서로 필요할 때**
+
+```python
+names_by_score = sorted(scores, key=scores.get)
+# ['현우', '민수', '서연', '지영']
+```
+
+`sorted(딕셔너리)`는 키만 돌면서 정렬하니까, `key=scores.get`으로 "각 키의 값"을 비교 기준으로 주면 돼. 값은 필요 없고 이름 순서만 필요할 때 제일 짧아.
+
+**개수 세기 결과를 정렬할 때는 Counter**
+
+```python
+from collections import Counter
+words = ["사과", "배", "사과", "귤", "배", "사과"]
+cnt = Counter(words)
+print(cnt.most_common())     # [('사과', 3), ('배', 2), ('귤', 1)]
+print(cnt.most_common(2))    # 상위 2개만
+```
+
+빈도수 딕셔너리를 값 기준으로 정렬하는 일이 정말 많아서 `Counter.most_common()`이 따로 있어. 직접 sorted를 쓸 필요가 없어.
+
+**값에 None이 섞여 있을 때**
+
+```python
+data = {"a": 3, "b": None, "c": 1}
+sorted(data.items(), key=lambda kv: kv[1])
+# TypeError: '<' not supported between instances of 'NoneType' and 'int'
+```
+
+파이썬 3에서는 None과 숫자를 비교할 수 없어서 에러가 나. None을 맨 뒤로 보내고 싶으면 튜플 key를 쓰면 돼.
+
+```python
+sorted(data.items(), key=lambda kv: (kv[1] is None, kv[1] or 0))
+# [('c', 1), ('a', 3), ('b', None)]
+```
+
+`kv[1] is None`이 False(0)인 것들이 먼저, True(1)인 것들이 나중에 오는 원리야.
+
+**값이 딕셔너리인 중첩 구조**
+
+```python
+students = {
+    "민수": {"국어": 80, "수학": 92},
+    "지영": {"국어": 95, "수학": 85},
+}
+by_math = sorted(students.items(), key=lambda kv: kv[1]["수학"], reverse=True)
+```
+
+key 함수 안에서 원하는 깊이까지 꺼내면 돼.
+
+**데이터가 크고 표 형태라면 pandas**
+
+```python
+import pandas as pd
+s = pd.Series(scores).sort_values(ascending=False)
+```
+
+행이 수만 개 이상이거나 여러 열 기준으로 정렬·필터를 반복한다면 pandas로 옮기는 게 코드도 짧고 빨라. 단순한 스크립트라면 sorted만으로 충분해.
+
+### T002 | parents=T001 | type=prev | clue=단서 없음 | intent=예시 요청
+Q: 내림차순으로 바꾸고 점수 높은 사람 3명만 뽑는 것도 보여줘
+A:
+`reverse=True`를 주고 슬라이싱하면 끝이야.
+
+```python
+top3 = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:3]
+# [('지영', 95), ('서연', 88), ('민수', 82)]
+```
+
+### T003 | parents=T002 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 오 된다 ㄱㅅ
+A:
+잘 돌아간다니 다행이야! 정렬하다가 또 막히는 데 생기면 언제든 편하게 물어봐.
+
+### T004 | parents=T002 | type=prev | clue=지시어 | intent=심화 질문
+Q: 방금 코드에서 점수가 같은 사람이 있으면 이름 가나다순으로 나오게 하고 싶은데
+A:
+key 함수가 튜플을 돌려주게 하면 돼. 파이썬은 튜플을 앞 원소부터 차례로 비교하거든.
+
+```python
+scores = {"민수": 88, "지영": 95, "현우": 88, "서연": 88}
+
+# 점수는 내림차순, 이름은 오름차순
+result = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+print(result)
+# [('지영', 95), ('민수', 88), ('서연', 88), ('현우', 88)]
+```
+
+`-kv[1]`로 점수에 마이너스를 붙여서 "큰 점수가 먼저" 오게 만들고, 두 번째 원소 `kv[0]`은 그대로 둬서 이름은 가나다(유니코드) 순으로 정렬되게 한 거야. `reverse=True`를 쓰면 이름까지 거꾸로 뒤집혀 버려서 이렇게 부호를 바꾸는 방식이 편해.
+
+### T005 | parents=T004 | type=correct | clue=키워드 | intent=의심·정정
+Q: 근데 마이너스 붙이는 방법은 값이 문자열이면 에러 나지 않아? 등급이 "A", "B" 이런 식이면
+A:
+맞아, 그 경우엔 에러가 나. 문자열에는 단항 `-` 연산이 없어서 `TypeError: bad operand type for unary -: 'str'`가 떠. 그래서 숫자일 때만 쓸 수 있는 요령이라고 봐야 해.
+
+문자열이 섞여 있을 때는 **안정 정렬(stable sort)** 성질을 이용해서 두 번 정렬하면 돼. 파이썬의 `sorted`는 같은 키끼리는 원래 순서를 유지하거든.
+
+```python
+grades = {"민수": "B", "지영": "A", "현우": "B", "서연": "A"}
+
+# 1단계: 보조 기준(이름 오름차순)으로 먼저 정렬
+step1 = sorted(grades.items(), key=lambda kv: kv[0])
+# 2단계: 주 기준(등급 내림차순)으로 정렬 — 같은 등급 안에서는 1단계 순서 유지
+step2 = sorted(step1, key=lambda kv: kv[1], reverse=True)
+print(step2)
+# [('민수', 'B'), ('현우', 'B'), ('서연', 'A'), ('지영', 'A')]
+```
+
+순서를 거꾸로 생각하는 게 핵심이야. **덜 중요한 기준부터 먼저** 정렬하고, 가장 중요한 기준을 마지막에 정렬해. 그러면 `reverse=True`를 써도 앞에서 만든 이름 순서는 같은 등급 안에서 그대로 남아.
+
+참고로 "A"가 "B"보다 좋은 등급이라면 내림차순이 아니라 오름차순이 맞을 수도 있으니까, 등급 의미에 맞게 `reverse`는 조절해 줘.
+
+### T006 | parents=T001 | type=back | clue=키워드 | intent=심화 질문
+Q: itemgetter가 lambda보다 빠르다는 말이 있던데 진짜야? 차라리 그걸로 다 바꿀까
+A:
+조금 빠른 건 맞아. `itemgetter`는 C로 구현돼 있어서 파이썬 함수 호출 오버헤드가 lambda보다 작거든. 대충 재보면 이 정도 차이가 나.
+
+```python
+import timeit
+setup = "from operator import itemgetter; d = {str(i): i for i in range(100_000)}"
+print(timeit.timeit("sorted(d.items(), key=lambda kv: kv[1])", setup, number=20))
+print(timeit.timeit("sorted(d.items(), key=itemgetter(1))", setup, number=20))
+```
+
+환경마다 다르지만 보통 itemgetter 쪽이 10~20% 정도 빨라. 근데 전체 정렬 시간에서 key 함수가 차지하는 비중이 크지 않아서 체감은 거의 없어.
+
+그래서 이렇게 정하면 돼.
+
+- 단순히 n번째 원소만 꺼내는 거면 `itemgetter(1)` — 짧고 약간 빠름
+- 부호를 바꾸거나 튜플을 조합하는 것처럼 계산이 들어가면 lambda — itemgetter로는 `-kv[1]` 같은 걸 못 해
+- 팀 코드 스타일이 lambda로 통일돼 있으면 굳이 바꿀 필요는 없음
+
+### T007 | parents=T002, T006 | type=multi | clue=명시적 비교 | intent=종합
+Q: 속도 얘기랑 상위 3명 뽑는 거 둘 다 생각하면, 백만 개짜리 딕셔너리에서 상위 10개만 필요할 땐 전체 정렬 안 하는 게 낫지?
+A:
+응, 그럴 땐 `heapq.nlargest`가 더 적합해. 전체를 정렬하면 O(n log n)인데, nlargest는 크기 k짜리 힙만 유지해서 O(n log k)로 끝나.
+
+```python
+import heapq
+from operator import itemgetter
+
+top10 = heapq.nlargest(10, scores.items(), key=itemgetter(1))
+```
+
+key에 itemgetter를 그대로 넣을 수 있어서 속도 면에서도 손해가 없어. 다만 k가 n에 가까울 만큼 크면(예: 백만 개 중 50만 개) 그냥 `sorted(...)[:k]`가 더 빠르니까, "전체 중 아주 일부만" 필요할 때 nlargest를 쓰면 돼.

@@ -1,0 +1,152 @@
+[
+ {
+  "session_id": "D2S001",
+  "length": "short",
+  "turns": 7,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S002",
+  "length": "medium",
+  "turns": 14,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S003",
+  "length": "medium",
+  "turns": 18,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S004",
+  "length": "medium",
+  "turns": 12,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S005",
+  "length": "long",
+  "turns": 33,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S006",
+  "length": "short",
+  "turns": 8,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S007",
+  "length": "medium",
+  "turns": 16,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S008",
+  "length": "medium",
+  "turns": 13,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S009",
+  "length": "medium",
+  "turns": 22,
+  "first_turn_refs": 2
+ },
+ {
+  "session_id": "D2S010",
+  "length": "long",
+  "turns": 36,
+  "first_turn_refs": 3
+ },
+ {
+  "session_id": "D2S011",
+  "length": "short",
+  "turns": 9,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S012",
+  "length": "medium",
+  "turns": 15,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S013",
+  "length": "medium",
+  "turns": 22,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S014",
+  "length": "medium",
+  "turns": 12,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S015",
+  "length": "long",
+  "turns": 40,
+  "first_turn_refs": 5
+ },
+ {
+  "session_id": "D2S016",
+  "length": "short",
+  "turns": 6,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S017",
+  "length": "medium",
+  "turns": 14,
+  "first_turn_refs": 2
+ },
+ {
+  "session_id": "D2S018",
+  "length": "medium",
+  "turns": 17,
+  "first_turn_refs": 2
+ },
+ {
+  "session_id": "D2S019",
+  "length": "medium",
+  "turns": 11,
+  "first_turn_refs": 2
+ },
+ {
+  "session_id": "D2S020",
+  "length": "long",
+  "turns": 34,
+  "first_turn_refs": 4
+ },
+ {
+  "session_id": "D2S021",
+  "length": "short",
+  "turns": 7,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S022",
+  "length": "medium",
+  "turns": 16,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S023",
+  "length": "medium",
+  "turns": 13,
+  "first_turn_refs": 1
+ },
+ {
+  "session_id": "D2S024",
+  "length": "medium",
+  "turns": 12,
+  "first_turn_refs": 2
+ },
+ {
+  "session_id": "D2S025",
+  "length": "long",
+  "turns": 32,
+  "first_turn_refs": 4
+ }
+]

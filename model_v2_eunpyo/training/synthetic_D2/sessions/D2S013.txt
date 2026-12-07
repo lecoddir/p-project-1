@@ -1,0 +1,531 @@
+### T001 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: 판다스로 엑셀 여러 개 합치는 거 어떻게 해? 월별 매출 파일이 12개 있어
+A:
+`glob`으로 파일 목록을 가져와서 하나씩 읽고 `pd.concat`으로 붙이면 돼.
+
+```python
+from pathlib import Path
+import pandas as pd
+
+folder = Path("data/sales")                 # 엑셀 파일들이 있는 폴더
+files = sorted(folder.glob("*.xlsx"))       # 2026_01.xlsx, 2026_02.xlsx ...
+print(len(files), "개 파일")
+
+frames = []
+for f in files:
+    df = pd.read_excel(f)                   # 첫 번째 시트를 읽음
+    frames.append(df)
+
+sales = pd.concat(frames, ignore_index=True)
+print(sales.shape)
+print(sales.head())
+```
+
+포인트 몇 가지:
+
+- `ignore_index=True`를 안 주면 파일마다 0부터 시작한 인덱스가 그대로 붙어서 인덱스가 중복돼. 나중에 `loc`로 행을 찾을 때 헷갈리니까 새로 매기는 게 좋아.
+- 시트 이름이 정해져 있으면 `pd.read_excel(f, sheet_name="매출")`처럼 지정해.
+- 위쪽에 제목 줄이 두세 줄 있는 엑셀이면 `header=2`처럼 실제 컬럼명이 있는 행 번호를 넘겨 줘(0부터 셈).
+- `~$2026_01.xlsx` 같은 임시 파일이 폴더에 있으면 에러가 나니까, 엑셀을 닫고 돌리거나 `if f.name.startswith("~$"): continue`로 걸러.
+
+한 줄로 줄이면 이렇게도 쓸 수 있어.
+
+```python
+sales = pd.concat((pd.read_excel(f) for f in files), ignore_index=True)
+```
+
+### T002 | parents=T001 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 근데 파일마다 컬럼 이름이 조금씩 달라 '매출액', '매출 금액', '매출(원)' 이런 식으로
+A:
+읽을 때마다 컬럼명을 표준 이름으로 바꿔 주는 매핑 딕셔너리를 만들어.
+
+```python
+RENAME = {
+    "매출액": "매출", "매출 금액": "매출", "매출(원)": "매출",
+    "지점명": "지점", "점포": "지점",
+    "일자": "날짜", "판매일": "날짜",
+}
+
+def load(f):
+    df = pd.read_excel(f)
+    df.columns = df.columns.str.strip()          # 앞뒤 공백 제거
+    df = df.rename(columns=RENAME)
+    return df[["날짜", "지점", "매출"]]           # 필요한 컬럼만
+
+sales = pd.concat((load(f) for f in files), ignore_index=True)
+```
+
+어떤 이름들이 있는지 모르겠으면 먼저 전체 컬럼명을 모아서 확인해 봐.
+
+```python
+for f in files:
+    print(f.name, list(pd.read_excel(f, nrows=0).columns))
+```
+
+`nrows=0`은 데이터 없이 헤더만 읽어서 빨라. 출력 보고 RENAME에 빠진 이름을 채우면 돼. 매핑에 없는 이름이 남으면 마지막 줄 `df[["날짜", "지점", "매출"]]`에서 KeyError가 나니까, 빠뜨린 걸 바로 알 수 있어.
+
+### T003 | parents=T002 | type=prev | clue=단서 없음 | intent=추가 설명
+Q: 합친 거 보니까 날짜 컬럼이 문자열로 들어와서 정렬이 이상해
+A:
+`pd.to_datetime`으로 바꾸면 돼.
+
+```python
+sales["날짜"] = pd.to_datetime(sales["날짜"])
+sales = sales.sort_values("날짜")
+print(sales["날짜"].dtype)   # datetime64[ns]
+```
+
+문자열로 정렬하면 "2026-1-10"이 "2026-1-2"보다 앞에 오는 식으로 꼬이는데, 날짜 타입으로 바꾸면 제대로 정렬돼.
+
+### T004 | parents=T003 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 2024.3.5 이런 형식도 섞여 있으면 어떻게 해?
+A:
+형식이 섞여 있으면 `format="mixed"`를 주면 돼(판다스 2.0 이상).
+
+```python
+sales["날짜"] = pd.to_datetime(
+    sales["날짜"].astype(str).str.strip().str.replace(".", "-", regex=False),
+    format="mixed", errors="coerce",
+)
+print(sales["날짜"].isna().sum(), "개 변환 실패")
+```
+
+- 점(.)을 하이픈으로 바꿔 형식을 최대한 통일하고
+- `errors="coerce"`로 변환 못 한 값은 NaT(빈 날짜)로 만들어서
+- 실패한 개수를 확인한 다음 해당 행만 `sales[sales["날짜"].isna()]`로 직접 보면 돼.
+
+엑셀 날짜가 `45356` 같은 숫자로 들어온 경우는 `pd.to_datetime(값, unit="D", origin="1899-12-30")`으로 따로 변환해야 해.
+
+### T005 | parents=T004 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 오 된다
+A:
+굿! 변환 실패 개수가 0인지만 한 번 더 확인해 두면 뒤에서 집계할 때 안전해.
+
+### T006 | parents=T004 | type=prev | clue=단서 없음 | intent=적용 질문
+Q: 이제 월별 매출 합계를 표로 뽑고 싶어
+A:
+날짜를 월 단위로 묶어서 합계를 내면 돼. 방법이 몇 가지 있어.
+
+**1. dt.to_period로 월 컬럼 만들기 (가장 직관적)**
+
+```python
+sales["월"] = sales["날짜"].dt.to_period("M")
+monthly = sales.groupby("월", as_index=False)["매출"].sum()
+print(monthly)
+#        월        매출
+# 0  2026-01  152340000
+# 1  2026-02  138920000
+```
+
+**2. resample (날짜를 인덱스로)**
+
+```python
+monthly = sales.set_index("날짜")["매출"].resample("MS").sum()
+```
+
+`MS`는 월 시작일 기준이라 결과 인덱스가 2026-01-01, 2026-02-01처럼 나와. 매출이 없는 달도 0으로 채워져서 빠지는 달이 없어.
+
+**3. 금액 단위 보기 좋게**
+
+```python
+monthly["매출(백만원)"] = (monthly["매출"] / 1_000_000).round(1)
+```
+
+매출 컬럼이 문자열로 들어와 있으면 합계가 이어 붙인 문자열로 나오니까, 그전에 `pd.to_numeric(sales["매출"].astype(str).str.replace(",", ""), errors="coerce")`로 숫자로 바꿔 둬.
+
+### T007 | parents=T006 | type=prev | clue=단서 없음 | intent=적용 질문
+Q: 지점별로도 나눠서 지점이 행, 월이 열인 표로 만들 수 있어?
+A:
+`pivot_table`을 쓰면 돼.
+
+```python
+table = sales.pivot_table(
+    index="지점", columns="월", values="매출",
+    aggfunc="sum", fill_value=0,
+    margins=True, margins_name="합계",
+)
+table.columns = table.columns.astype(str)   # Period → '2026-01' 문자열
+print(table)
+```
+
+- `fill_value=0`: 그 달 매출이 없는 지점은 NaN 대신 0
+- `margins=True`: 맨 아래 행과 맨 오른쪽 열에 합계 추가
+- 컬럼을 문자열로 바꿔 두면 엑셀로 저장할 때 헤더가 깔끔하게 나와.
+
+지점을 매출 합계 순으로 정렬하고 싶으면 `table.sort_values("합계", ascending=False)`를 붙이면 되는데, 이때 "합계" 행도 같이 정렬되니까 합계 행을 빼고 정렬한 뒤 다시 붙이는 게 깔끔해.
+
+### T008 | parents=T007 | type=prev | clue=지시어 | intent=적용 질문
+Q: 이거 엑셀로 저장할 때 숫자에 천 단위 콤마 넣을 수 있어?
+A:
+`to_excel`만으로는 서식이 안 들어가서, openpyxl로 셀 서식을 지정해야 해.
+
+```python
+from openpyxl.utils import get_column_letter
+
+with pd.ExcelWriter("월별_지점별_매출.xlsx", engine="openpyxl") as w:
+    table.to_excel(w, sheet_name="지점x월")
+    ws = w.sheets["지점x월"]
+
+    for row in ws.iter_rows(min_row=2, min_col=2):
+        for cell in row:
+            cell.number_format = "#,##0"
+
+    ws.column_dimensions["A"].width = 14               # 지점명 열
+    for i in range(2, ws.max_column + 1):
+        ws.column_dimensions[get_column_letter(i)].width = 14
+    ws.freeze_panes = "B2"                             # 머리글·지점명 고정
+```
+
+- `#,##0`: 천 단위 콤마, 소수점 없음
+- `freeze_panes = "B2"`: 스크롤해도 첫 행과 첫 열이 고정돼서 큰 표 볼 때 편해.
+
+값 자체를 문자열 "1,234,000"으로 바꿔서 저장하면 엑셀에서 숫자 계산이 안 되니까, 이렇게 서식만 바꾸는 게 맞아.
+
+### T009 | parents=T001 | type=back | clue=되돌아가는 말 | intent=추가 설명
+Q: 처음에 파일 합칠 때 어느 파일에서 온 행인지 표시하는 컬럼도 넣고 싶어
+A:
+읽을 때 파일 이름을 컬럼으로 넣어 주면 돼. 위에서 만든 `load` 함수에 한 줄만 추가하면 돼.
+
+```python
+def load(f):
+    df = pd.read_excel(f)
+    df.columns = df.columns.str.strip()
+    df = df.rename(columns=RENAME)
+    df = df[["날짜", "지점", "매출"]]
+    df["원본파일"] = f.name
+    return df
+```
+
+또는 `concat`의 `keys` 인자를 쓰는 방법도 있어.
+
+```python
+sales = pd.concat([load(f) for f in files], keys=[f.stem for f in files], names=["원본파일", None]).reset_index(level=0)
+```
+
+나중에 이상한 값이 보일 때 "어느 파일에서 왔는지" 바로 추적할 수 있어서, 여러 파일을 합칠 때는 거의 항상 넣어 두는 게 좋아.
+
+### T010 | parents=T009 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 근데 3년 치를 합쳤더니 120만 행인데 read_excel이 너무 느려. 한 번 돌리는 데 몇 분 걸려
+A:
+`read_excel`은 판다스 읽기 함수 중에서 원래 제일 느린 편이야. xlsx는 압축된 XML이라 파싱 비용이 커서 그래. 속도를 줄이는 방법을 효과 큰 순서대로 적을게.
+
+## 1. 한 번만 엑셀을 읽고, 이후엔 빠른 형식으로 저장 (효과 가장 큼)
+
+엑셀 원본은 처음 한 번만 읽어서 정리한 다음, parquet나 feather로 저장해 두고 이후 분석은 그 파일로 해.
+
+```python
+sales.to_parquet("sales_2024_2026.parquet", index=False)
+
+# 다음부터는
+sales = pd.read_parquet("sales_2024_2026.parquet")   # 120만 행도 1초 안팎
+```
+
+parquet는 열 단위로 압축 저장해서 크기도 작고, 날짜·숫자 타입이 그대로 보존돼서 매번 `to_datetime`을 다시 할 필요도 없어. `pip install pyarrow`가 필요해.
+
+## 2. 새 파일만 추가로 읽는 캐시 구조
+
+매달 파일이 하나씩 늘어나는 구조라면, 이미 읽은 파일은 건너뛰게 만들 수 있어.
+
+```python
+from pathlib import Path
+
+cache = Path("cache"); cache.mkdir(exist_ok=True)
+frames = []
+for f in files:
+    p = cache / (f.stem + ".parquet")
+    if not p.exists() or p.stat().st_mtime < f.stat().st_mtime:
+        load(f).to_parquet(p, index=False)     # 새 파일이거나 수정된 파일만 다시 읽음
+    frames.append(pd.read_parquet(p))
+sales = pd.concat(frames, ignore_index=True)
+```
+
+엑셀 파일이 수정되면 수정 시간이 바뀌니까 그 파일만 다시 읽어.
+
+## 3. 더 빠른 엑셀 엔진 쓰기
+
+판다스 2.2 이상에서는 Rust로 만든 calamine 엔진을 쓸 수 있어. 기본 엔진(openpyxl)보다 몇 배 빨라.
+
+```python
+# pip install python-calamine
+df = pd.read_excel(f, engine="calamine")
+```
+
+## 4. 필요한 것만 읽기
+
+```python
+df = pd.read_excel(f, usecols=["날짜", "지점명", "매출액"], dtype={"지점명": "string"})
+```
+
+안 쓰는 컬럼을 빼면 읽는 시간과 메모리가 같이 줄어. 단, 파일마다 컬럼명이 다르면 `usecols`에 함수를 넘겨서 `usecols=lambda c: c.strip() in RENAME or c.strip() in {"날짜", "지점", "매출"}`처럼 쓸 수 있어.
+
+## 5. 병렬로 읽기
+
+파일이 많으면 여러 개를 동시에 읽을 수 있어.
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+with ProcessPoolExecutor() as ex:
+    frames = list(ex.map(load, files))
+```
+
+윈도우에서는 이 코드를 `if __name__ == "__main__":` 안에 넣어야 해. 주피터 노트북에서는 프로세스 풀이 잘 안 돌 수 있으니 스크립트로 실행해.
+
+## 6. 메모리 줄이기
+
+```python
+sales["지점"] = sales["지점"].astype("category")
+sales["매출"] = pd.to_numeric(sales["매출"], downcast="integer")
+```
+
+지점처럼 같은 값이 반복되는 문자열은 category로 바꾸면 메모리가 크게 줄고 groupby도 빨라져.
+
+현실적으로는 **1번 + 2번**만 해도 "몇 분"이 "몇 초"로 바뀔 거야.
+
+## 속도 측정하는 법
+
+어느 부분이 느린지 재 보고 고치는 게 확실해.
+
+```python
+import time
+t = time.perf_counter()
+df = pd.read_excel(files[0])
+print(f"read_excel: {time.perf_counter() - t:.2f}s")
+
+t = time.perf_counter()
+df = pd.read_excel(files[0], engine="calamine")
+print(f"calamine:   {time.perf_counter() - t:.2f}s")
+```
+
+주피터에서는 셀 맨 위에 `%%time`을 붙이면 셀 실행 시간이 바로 나와. 대부분은 엑셀 읽기에서 시간을 다 쓰고, 날짜 변환이나 groupby는 1초도 안 걸릴 거야.
+
+### T011 | parents=T010 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: parquet로 저장하면 엑셀에서 못 열지 않아? 팀장님은 엑셀로만 보시는데
+A:
+맞아, 엑셀에서는 parquet를 바로 못 열어. 그래서 역할을 나누면 돼. **원본 데이터 보관·분석용은 parquet**, **보고용 결과물(월별·지점별 표)은 xlsx**로 저장하는 거야. 팀장님께 드리는 건 집계된 작은 표라서 엑셀로 저장해도 금방 끝나. 120만 행 원본을 엑셀로 드릴 일은 거의 없을 거고, 엑셀 시트 한 장에는 행이 1,048,576개까지만 들어가서 어차피 다 안 들어가.
+
+### T012 | parents=ROOT | type=root | clue=단서 없음 | intent=새 주제 시작
+Q: 헬스 3분할 루틴 짜줘 주 4회 갈 수 있고 운동한 지는 6개월 됐어
+A:
+주 4회에 3분할이면, 분할을 한 바퀴 돌고 다음 주로 이어지는 **순환 방식**이 좋아. 6개월 차면 기본 동작은 익숙할 테니 무게를 조금씩 늘리는 데 초점을 맞춘 루틴으로 짤게.
+
+## 분할 구성
+
+| 분할 | 주 부위 |
+|---|---|
+| A. 밀기 (Push) | 가슴, 어깨 앞·옆, 삼두 |
+| B. 당기기 (Pull) | 등, 어깨 뒤, 이두 |
+| C. 하체 (Legs) | 대퇴사두, 햄스트링, 둔근, 종아리 |
+
+주 4회라 A → B → C → A, 다음 주는 B → C → A → B 식으로 돌아가. 2주에 각 분할을 2~3번씩 하게 돼.
+
+## A. 밀기
+
+| 운동 | 세트 × 반복 | 쉬는 시간 |
+|---|---|---|
+| 벤치프레스 | 4 × 6~8 | 2~3분 |
+| 인클라인 덤벨 프레스 | 3 × 8~10 | 2분 |
+| 오버헤드 프레스 (바벨 또는 덤벨) | 3 × 6~8 | 2분 |
+| 사이드 레터럴 레이즈 | 3 × 12~15 | 1분 |
+| 케이블 플라이 | 2 × 12~15 | 1분 |
+| 트라이셉스 푸시다운 | 3 × 10~12 | 1분 |
+
+## B. 당기기
+
+| 운동 | 세트 × 반복 | 쉬는 시간 |
+|---|---|---|
+| 풀업 또는 랫풀다운 | 4 × 6~10 | 2분 |
+| 바벨 로우 | 4 × 6~8 | 2분 |
+| 시티드 케이블 로우 | 3 × 10~12 | 1~2분 |
+| 페이스풀 | 3 × 12~15 | 1분 |
+| 바벨 또는 덤벨 컬 | 3 × 8~12 | 1분 |
+| 해머 컬 | 2 × 10~12 | 1분 |
+
+## C. 하체
+
+| 운동 | 세트 × 반복 | 쉬는 시간 |
+|---|---|---|
+| 백스쿼트 | 4 × 5~8 | 2~3분 |
+| 루마니안 데드리프트 | 3 × 8~10 | 2분 |
+| 레그 프레스 | 3 × 10~12 | 2분 |
+| 레그 컬 | 3 × 10~12 | 1분 |
+| 워킹 런지 | 2 × 한쪽 10걸음 | 1분 |
+| 카프 레이즈 | 3 × 12~15 | 1분 |
+
+## 진행 원칙
+
+- **첫 번째 복합 운동(벤치, 로우, 스쿼트)에 집중**: 목표 반복 수 상단(예: 8회)을 모든 세트에서 채우면 다음 번에 무게를 2.5kg(하체는 2.5~5kg) 올려.
+- **RIR 1~2**: 세트마다 "1~2개 더 할 수 있겠다" 싶은 지점에서 멈춰. 매 세트 실패 지점까지 가면 회복이 안 돼서 오히려 성장이 느려져.
+- **워밍업**: 첫 운동 전에 빈 봉이나 가벼운 무게로 2~3세트 점진적으로 올려.
+- **기록하기**: 무게, 반복 수를 앱이나 메모에 남겨 둬. 기록이 없으면 언제 무게를 올릴지 판단이 안 돼.
+
+## 운동 외에 챙길 것
+
+- 단백질: 체중 1kg당 하루 1.6~2g 정도
+- 수면: 7시간 이상
+- 같은 분할 사이에는 최소 48시간 쉬기 (순환 방식이면 자연스럽게 지켜짐)
+
+통증(관절이 찌릿하거나 날카롭게 아픈 느낌)이 있는 종목은 무리하지 말고 비슷한 다른 종목으로 바꿔.
+
+## 2주 예시 일정
+
+| 주 | 월 | 화 | 목 | 금 |
+|---|---|---|---|---|
+| 1주 | A 밀기 | B 당기기 | C 하체 | A 밀기 |
+| 2주 | B 당기기 | C 하체 | A 밀기 | B 당기기 |
+| 3주 | C 하체 | A 밀기 | B 당기기 | C 하체 |
+
+수요일과 주말은 쉬거나 가벼운 유산소(걷기 30분)를 넣어. 하루 쉬는 날이 가운데 있으면 회복이 훨씬 편해.
+
+## 한 번 운동 시간 배분 (약 70분)
+
+- 워밍업 10분: 가벼운 유산소 5분 + 첫 종목 워밍업 세트
+- 메인 복합 운동 20분
+- 보조 운동 30분
+- 마무리 스트레칭 5~10분
+
+시간이 부족한 날은 마지막 고립 운동(플라이, 해머 컬, 카프 레이즈)부터 빼. 메인 복합 운동은 가능하면 빼지 않는 게 좋아.
+
+## 4주마다 점검할 것
+
+- 메인 종목 무게가 올랐는지 기록 확인
+- 체중과 허리둘레 변화
+- 관절 불편감이 생긴 종목이 있는지
+
+4주 동안 메인 종목 기록이 하나도 안 올랐으면 회복(수면, 식사)부터 의심하고, 그다음 운동량을 조절해.
+
+### T013 | parents=T012 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 벤치프레스 무게는 구체적으로 어떻게 늘려 나가?
+A:
+**더블 프로그레션**이 6개월 차한테 제일 무난해. 반복 수를 먼저 늘리고, 범위 상단을 채우면 무게를 올리는 방식이야.
+
+예시 (목표 4 × 6~8):
+
+| 회차 | 무게 | 세트별 반복 | 다음 행동 |
+|---|---|---|---|
+| 1 | 60kg | 8, 7, 6, 6 | 무게 유지 |
+| 2 | 60kg | 8, 8, 7, 6 | 무게 유지 |
+| 3 | 60kg | 8, 8, 8, 8 | 다음엔 62.5kg |
+| 4 | 62.5kg | 7, 6, 6, 6 | 무게 유지 |
+
+무게를 올리면 반복 수가 다시 범위 하단으로 떨어지는 게 정상이야. 체육관에 1.25kg 원판이 있으면 2.5kg 대신 양쪽 1.25kg씩만 올려도 돼. 무게가 늘수록 올리는 간격이 길어지는데, 그게 정상적인 흐름이야.
+
+### T014 | parents=T013 | type=prev | clue=단서 없음 | intent=심화 질문
+Q: 몇 주째 같은 무게에서 반복 수가 안 늘면 정체기인 거야? 그럴 땐 어떻게 해?
+A:
+3~4주 동안 반복 수가 전혀 안 늘거나 오히려 줄면 정체기라고 봐도 돼. 순서대로 점검해 봐.
+
+1. **회복부터 확인**: 수면, 단백질, 칼로리. 다이어트 중이면 근력이 정체되는 건 자연스러워.
+2. **디로딩 주간 넣기**: 1주일 동안 강도를 낮춰서 피로를 빼 주면, 다음 주에 오히려 기록이 오르는 경우가 많아.
+3. **반복 범위 바꾸기**: 6~8회에서 막혔으면 4~6회(더 무겁게)나 8~10회(더 가볍게) 구간으로 몇 주 바꿔 봐.
+4. **보조 운동 바꾸기**: 벤치가 막히면 클로즈그립 벤치, 일시정지 벤치(가슴에서 1초 멈춤) 같은 변형을 넣어서 약한 구간을 보강해.
+
+### T015 | parents=T014 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: ㄱㅅ 해볼게
+A:
+화이팅! 기록을 꾸준히 남겨 두면 정체기가 와도 원인 찾기가 훨씬 쉬워.
+
+### T016 | parents=T014 | type=prev | clue=단서 없음 | intent=추가 설명
+Q: 디로딩 주간에는 운동 강도를 얼마나 낮춰?
+A:
+보통 둘 중 하나를 골라. **무게를 평소의 60~70%로 낮추고 세트 수는 유지**하거나, **무게는 유지하고 세트 수를 절반으로** 줄여. 어느 쪽이든 세트마다 힘이 꽤 남는 상태로 끝내는 게 핵심이야. 6~8주에 한 번 정도 넣으면 돼.
+
+### T017 | parents=T006 | type=back | clue=키워드 | intent=적용 질문
+Q: 월별 매출 합계 표에 전월 대비 증감률 컬럼도 추가하려면?
+A:
+`pct_change`를 쓰면 돼.
+
+```python
+monthly = sales.groupby("월", as_index=False)["매출"].sum()
+monthly["전월대비(%)"] = (monthly["매출"].pct_change() * 100).round(1)
+print(monthly)
+#        월        매출  전월대비(%)
+# 0  2026-01  152340000      NaN
+# 1  2026-02  138920000     -8.8
+# 2  2026-03  161200000     16.0
+```
+
+- 첫 달은 비교할 전월이 없어서 NaN이 나와. 표에서 비워 두면 돼.
+- 작년 같은 달 대비(전년 동월 대비)가 필요하면 `pct_change(periods=12)`를 써.
+
+중간에 매출 데이터가 빠진 달이 있으면 `pct_change`가 바로 앞 행과 계산해서 "두 달 전 대비"가 되어 버려. 앞에서 말한 `resample("MS")`로 빠진 달을 0으로 채우거나, 월 목록을 기준으로 `reindex`한 다음 계산하는 게 안전해.
+
+### T018 | parents=T017 | type=prev | clue=지시어 | intent=추가 설명
+Q: 증감률에 inf 나오는 거 이거 뭐야? 전월 매출이 0인 지점이 있어서 그런 것 같은데
+A:
+맞아, 전월 값이 0이면 0으로 나누게 돼서 무한대(inf)가 나와. 증감률이 의미가 없는 경우니까 빈 값으로 바꾸고, 표시는 "신규"처럼 따로 해 주는 게 보통이야.
+
+```python
+import numpy as np
+monthly["전월대비(%)"] = monthly["전월대비(%)"].replace([np.inf, -np.inf], np.nan)
+```
+
+엑셀 보고서라면 NaN 칸을 "신규" 또는 "-"로 채워서 내보내면 보는 사람이 헷갈리지 않아.
+
+### T019 | parents=T007, T017 | type=multi | clue=명시적 비교 | intent=종합
+Q: 지점별 피벗 표랑 증감률 둘을 합쳐서, 지점마다 월별 증감률이 나오는 표도 만들 수 있어?
+A:
+피벗 표를 만든 다음 **열 방향(월 방향)으로** `pct_change`를 하면 돼.
+
+```python
+pivot = sales.pivot_table(index="지점", columns="월", values="매출",
+                          aggfunc="sum", fill_value=0)
+pivot.columns = pivot.columns.astype(str)
+
+growth = (pivot.pct_change(axis=1) * 100).round(1)
+growth = growth.replace([np.inf, -np.inf], np.nan)
+```
+
+- `axis=1`이 핵심이야. 기본값(axis=0)이면 지점끼리(위아래로) 계산해 버려.
+- 합계 행·열(`margins=True`)이 있으면 그것까지 증감률이 계산돼서 이상해지니까, 증감률용 피벗은 margins 없이 만들어.
+
+매출 표와 증감률 표를 한눈에 보고 싶으면 두 표를 열 이름에 구분자를 붙여 합칠 수도 있어.
+
+```python
+combined = pd.concat({"매출": pivot, "증감률(%)": growth}, axis=1)
+combined = combined.swaplevel(axis=1).sort_index(axis=1)
+```
+
+이러면 열이 `2026-02 / 매출`, `2026-02 / 증감률(%)`처럼 월별로 나란히 배치돼.
+
+### T020 | parents=T019 | type=prev | clue=단서 없음 | intent=적용 질문
+Q: 매출 표랑 증감률 표를 시트 2개로 나눠서 한 파일에 저장해줘
+A:
+`ExcelWriter` 하나에 시트 이름만 다르게 해서 두 번 쓰면 돼.
+
+```python
+with pd.ExcelWriter("지점별_매출_증감률.xlsx", engine="openpyxl") as w:
+    pivot.to_excel(w, sheet_name="매출")
+    growth.to_excel(w, sheet_name="증감률")
+
+    w.sheets["매출"].freeze_panes = "B2"
+    w.sheets["증감률"].freeze_panes = "B2"
+    for row in w.sheets["매출"].iter_rows(min_row=2, min_col=2):
+        for c in row: c.number_format = "#,##0"
+    for row in w.sheets["증감률"].iter_rows(min_row=2, min_col=2):
+        for c in row: c.number_format = '0.0"%"'
+```
+
+증감률 시트는 이미 100을 곱해 둔 값이라 `0.0"%"`처럼 숫자 뒤에 % 글자만 붙이는 서식을 썼어. 엑셀의 기본 백분율 서식(`0.0%`)을 쓰면 100이 또 곱해져서 880% 같은 이상한 값이 나오니까 주의해.
+
+### T021 | parents=T012 | type=back | clue=키워드 | intent=적용 질문
+Q: 3분할 루틴 하체 날에 백스쿼트 하면 무릎이 좀 불편한데 대신할 종목 있어?
+A:
+먼저 자세부터 점검해 보고, 그래도 불편하면 종목을 바꿔.
+
+**자세 점검**
+- 무릎이 발끝 방향과 같은 쪽을 향하는지 (안쪽으로 모이면 무릎에 부담)
+- 너무 좁은 스탠스는 아닌지, 발을 어깨너비보다 약간 넓게 하고 발끝을 살짝 바깥으로
+- 내려갈 때 체중이 발 앞쪽으로 쏠리지 않는지
+
+**대체 종목**
+- **박스 스쿼트**: 뒤에 박스를 두고 앉았다 일어나서 깊이를 일정하게 조절. 무릎이 앞으로 덜 나가.
+- **고블릿 스쿼트**: 덤벨을 가슴 앞에 들어서 상체를 세우기 쉬워 자세 교정에 좋아.
+- **레그 프레스**: 발을 발판 위쪽에 높게 두면 무릎 각도가 줄어 부담이 적어.
+- **힙 쓰러스트, 루마니안 데드리프트**: 무릎을 덜 쓰고 둔근·햄스트링 위주로 하체를 채울 수 있어.
+
+통증이 날카롭거나 운동 다음 날까지 붓고 아프면 종목 교체만으로 넘기지 말고 진료를 한 번 받아 봐.
+
+### T022 | parents=T021 | type=chat | clue=단서 없음 | intent=짧은 반응
+Q: 굿 오늘 하체날이다
+A:
+하체날 화이팅! 박스 스쿼트로 깊이를 맞춰서 무릎 상태 살펴 가면서 천천히 해 봐.

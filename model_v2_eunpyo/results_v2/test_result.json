@@ -1,0 +1,18 @@
+{
+ "config": "R1-D2",
+ "median_ms": 527.6,
+ "api_tokens": 0,
+ "F1": 53.51,
+ "TP": 263,
+ "FP": 208,
+ "FN": 249,
+ "root_pred": 5,
+ "root_hit": 1,
+ "root_gold": 48,
+ "prev_F1": 62.02,
+ "diff": -8.51,
+ "diff_ci95": [
+  -13.03,
+  -3.59
+ ]
+}
