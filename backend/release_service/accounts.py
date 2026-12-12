@@ -1,4 +1,4 @@
-"""Invite-only accounts. Tokens are 256-bit bearer secrets, held only by the browser."""
+"""Accounts with explicit open or invitation-only signup. Tokens are 256-bit bearer secrets, held only by the browser."""
 import hashlib
 import hmac
 import os
@@ -46,7 +46,19 @@ class Credentials(BaseModel):
 
 class Registration(Credentials):
     confirmation: SecretStr = Field(min_length=8, max_length=128)
-    invite: SecretStr = Field(min_length=1, max_length=256)
+    invite: SecretStr | None = Field(default=None, min_length=1, max_length=256)
+
+def signup_policy():
+    mode = os.getenv("LTM_SIGNUP_MODE", "invite")
+    if mode not in ("open", "invite"):
+        return "closed", None
+    raw_limit = os.getenv("LTM_MAX_USERS", "15" if mode == "open" else "")
+    if not raw_limit and mode == "invite":
+        return mode, None
+    if not re.fullmatch(r"[1-9][0-9]{0,5}", raw_limit):
+        return "closed", None
+    return mode, int(raw_limit)
+
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
@@ -100,7 +112,7 @@ def install(app, fake):
             # Each tab can hold its own signed challenge without racing Set-Cookie on logout.
             message=f"{stamp()+600}.{secrets.token_urlsafe(24)}"
             signature=hmac.digest(PRE_KEY,message.encode(),"sha256").hex()
-            return {"user":None,"csrf":message+"."+signature}
+            return {"user":None,"csrf":message+"."+signature,"signup_mode":signup_policy()[0]}
         return {"user":user["username"],"csrf":proof(raw)}
 
     def pre(request):
@@ -118,10 +130,11 @@ def install(app, fake):
     def register(body: Registration,request: Request):
         pre(request)
         throttle("signup/"+request.client.host,12)
-        code=os.getenv("LTM_INVITE","")
-        if len(code)<32:
+        mode, limit = signup_policy()
+        code = os.getenv("LTM_INVITE", "")
+        if mode == "closed" or (mode == "invite" and len(code) < 32):
             raise HTTPException(403,"회원가입이 중단되었습니다.")
-        if not same(code,body.invite.get_secret_value()):
+        if mode == "invite" and (body.invite is None or not same(code,body.invite.get_secret_value())):
             raise HTTPException(403,"초대코드를 확인해 주세요.")
         if not NAME.fullmatch(body.username) or body.password != body.confirmation:
             raise HTTPException(422,"아이디 또는 비밀번호 확인을 점검해 주세요.")
@@ -129,6 +142,9 @@ def install(app, fake):
             hashed=HASH.hash(body.password.get_secret_value())
         try:
             with db.connect() as c:
+                c.execute("BEGIN IMMEDIATE")
+                if limit is not None and c.execute("SELECT count(*) FROM users").fetchone()[0] >= limit:
+                    raise HTTPException(409,"가입 가능한 계정 수에 도달했습니다.")
                 c.execute("INSERT INTO users(username,password_hash,created) VALUES(?,?,?)",
                           (body.username.lower(),hashed,stamp()))
         except sqlite3.IntegrityError:

@@ -39,3 +39,11 @@ systemd-run --user --wait --collect --pipe -p Delegate=yes --working-directory="
 3. deploy/linux/render_proxy.py로 Nginx 설정을 생성해 nginx -t로 확인한다. 운영 단위 파일은 deploy/systemd/linktomap.service다. 프록시는 TCP 백엔드를 외부에 열지 않고 제한된 Unix 소켓으로 요청을 전달한다. 운영 서비스는 start.sh와 preflight.sh를 거친다.
 4. AI 중지와 작업 종료·서비스 정지 후 backup.sh로 SQLite와 첨부를 묶어 백업하고 inventory 지문을 별도로 보관한다. restore.sh는 새 경로로 복원하고 모든 로그인 토큰을 폐기한다. 운영자는 최근 원장과 미정산 금액을 대조하기 전 AI를 재개할 수 없다.
 5. 실제 OpenAI 연결에는 비용이 발생한다. 사용자·전체 동시 작업은 각각 1개, 일일 사용자 이용량은 20단위다. NCP 인프라와 OpenAI 사용료는 별개다. 공인 주소, 실제 VM 호환성 및 운영 인증서 검증 결과는 공개 배포 후 추가한다.
+
+## 단기 시연용 공개 가입 및 비용 통제
+
+서버에서 LTM_SIGNUP_MODE=open, LTM_MAX_USERS=15로 설정하면 아이디·비밀번호·확인만으로 등록한다. 전체 계정 수에는 비활성 계정도 포함한다. 기본 invite 모드는 기존 초대코드를 요구한다. 가입 한도는 기존 계정의 로그인에 영향을 주지 않는다.
+
+공인 IPv4 사용 시 인증서를 받은 후 render_proxy.py에 --acme-webroot /var/www/linktomap-acme를 지정한다. 이 구성은 SNI가 없는 IP 접속도 처리하고 정확한 Host를 검사한다. HTTP-01 이외의 평문 요청은 고정 HTTPS 주소로 이동한다. 인증서 발급 전에는 challenge만 제공한다.
+
+실제 호출 전 Standard 처리를 지정한다. 비용 원장은 실제 모델 문맥 상한 1,050,000토큰으로 호출별 비용을 예약한다. 별도 직렬화 입력 제한과 GASP 의미 입력 예산은 그대로 적용한다. 운영 단가에는 검증된 최대 적용 단가를 사용하므로 원장 정산값은 공급자 청구액보다 클 수 있다. 사용량이 없거나 발송이 불확실한 호출은 전액 예약이 남는다. 공개 전 운영자가 검증 예산, 총액, 가격 만료와 실제 잔액을 대조한다.

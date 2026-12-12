@@ -122,6 +122,7 @@ article.flash .question { animation: highlight-card 1.15s ease-out }
 .empty h2 { font-size: clamp(1.15rem,2vw,1.5rem); letter-spacing: -.055em; margin: var(--s4) 0 5px }
 .empty p { font-size: var(--sm); margin: 0; color: var(--muted) }
 .composer { padding: 10px clamp(14px,2.1vw,34px) 14px; border-top: 1px solid var(--line) }
+.composer-privacy { margin: 0 2px 6px; color: var(--muted); font-size: var(--xs); line-height: 1.45; word-break: keep-all }
 .composer-row { display: flex; align-items: flex-end; gap: 8px; background: var(--panel); border: 1px solid #c4cfc6; border-radius: 14px; padding: 7px }
 .composer-row:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--tint) }
 .composer-row textarea { flex: 1; border: 0; resize: none; outline: none; padding: 6px 7px; line-height: 1.5; max-height: 22vh }

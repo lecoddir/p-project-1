@@ -66,6 +66,30 @@ def limit(name, default):
         pass
     raise HTTPException(503,"이용 한도 설정을 확인해 주세요.")
 
+def check_demo_allocation(c, owner, requested):
+    raw = os.getenv("LTM_DEMO_ALLOCATION")
+    if raw is None:
+        return
+    try:
+        policy = json.loads(raw)
+        ids = policy["validation_owner_ids"]
+        if not isinstance(ids, list) or not 1 <= len(ids) <= 15 or any(type(i) is not int or i <= 0 for i in ids):
+            raise ValueError
+        cap = policy["validation_nano_usd" if owner in ids else "operations_nano_usd"]
+        if type(cap) is not int or cap <= 0:
+            raise ValueError
+    except (KeyError, ValueError, TypeError):
+        raise HTTPException(503, "시연 예산 배분 설정을 확인해 주세요.") from None
+    placeholders = ",".join("?" for _ in ids)
+    comparison = "IN" if owner in ids else "NOT IN"
+    predicate = f"j.owner {comparison} ({placeholders})"
+    held = c.execute(f"SELECT coalesce(sum(j.hold),0) FROM cost_jobs j WHERE {predicate}", ids).fetchone()[0]
+    spent = c.execute(f"SELECT coalesce(sum(coalesce(c.amount,c.reserved)),0) FROM cost_calls c "
+                      f"JOIN cost_jobs j ON j.id=c.job WHERE {predicate}", ids).fetchone()[0]
+    if held + spent + requested > cap:
+        raise HTTPException(429, "해당 이용 그룹의 남은 시연 예산이 부족합니다.")
+
+
 def reserve(c,owner,sid,kind,units,fake,fingerprint):
     if not c.in_transaction:
         raise RuntimeError("transaction_required")
@@ -87,14 +111,17 @@ def reserve(c,owner,sid,kind,units,fake,fingerprint):
             count(CASE WHEN sid=? THEN 1 END) FROM cost_jobs WHERE status='active'""",(owner,sid)).fetchone()
     if running[0]>=limit("LTM_GLOBAL_ACTIVE",1) or running[1]>=limit("LTM_USER_ACTIVE",1) or running[2]:
         raise HTTPException(409,"진행 중인 분석이 끝나면 다시 시도해 주세요.")
-    answer=p["input_ceiling"]*p["input"]+1024*p["output"]
-    relation=p["input_ceiling"]*p["input"]+8192*p["output"]
+    # The model context window bounds billing independently of the local serialized-input guard.
+    billing_tokens = p["input_ceiling"] if fake else max(p["input_ceiling"], 1_050_000)
+    answer=billing_tokens*p["input"]+1024*p["output"]
+    relation=billing_tokens*p["input"]+8192*p["output"]
     # Two semantic decisions plus the frozen engine's one shared communication retry.
     total=units*relation*3+(answer if kind=="ask" else 0)
     used=c.execute("SELECT coalesce(sum(hold),0) FROM cost_jobs").fetchone()[0]
     billed=c.execute("SELECT coalesce(sum(coalesce(amount,reserved)),0) FROM cost_calls").fetchone()[0]
     if used+billed+total>p["cap"]:
         raise HTTPException(429,"남은 운영 예산이 부족합니다.")
+    check_demo_allocation(c,owner,total)
     job=uuid4().hex
     c.execute("INSERT INTO cost_jobs VALUES(?,?,?,?,?,?,?,?,?,?,?,?,NULL,?)",
               (job,owner,sid,None,kind,units,day(),"active",total,answer,relation,json.dumps(p),fingerprint))
