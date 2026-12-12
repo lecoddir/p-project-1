@@ -323,11 +323,13 @@ export function ChatPane({
             <div className="quote-chip-text">{quote.text}</div>
           </div>
         )}
+        <p id="conversation-privacy" className="composer-privacy">대화는 답변 및 관계 분석을 위해 OpenAI로 전송되며 서버에 저장됩니다. 개인정보나 민감정보는 입력하지 마세요.</p>
         <div className="composer-row">
           <textarea
             ref={inputRef}
             rows={1}
             value={input}
+            aria-describedby="conversation-privacy"
             aria-label="질문 입력" placeholder={quote ? '인용한 부분에 대해 질문하세요…' : '메시지를 입력하세요…'}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}

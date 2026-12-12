@@ -4,17 +4,30 @@ import json
 import os
 import sys
 import time
+from types import SimpleNamespace
+from app.providers.openai_client import Settings, official_sdk
 from pathlib import Path
 from app import config, service_graph
 from app.providers.service_responses import ServiceResponses
 from evaluation.process_guard import GuardedProcess
 from . import budget, policy
 
+def standard_client():
+    client = official_sdk(Settings.from_env({**os.environ, "ANSWER_MODEL": policy.MODEL}))
+
+    async def create(**body):
+        return await client.responses.create(**body, service_tier="default")
+
+    return SimpleNamespace(responses=SimpleNamespace(create=create), close=client.close)
+
+
 def metered(base,path,job,nid):
     class Meter(base):
         async def request(self,purpose,body,remaining):
             call=budget.admit(path,job,nid,purpose,body)
             try:
+                if self.mode == "openai" and self.sdk is None:
+                    self.sdk = standard_client()
                 value=await super().request(purpose,body,remaining)
             except BaseException:
                 budget.uncertain(path,call)

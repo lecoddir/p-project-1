@@ -6,17 +6,23 @@
 
 ![React](https://img.shields.io/badge/React-19-087EA4) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6) ![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.12-009688) ![ONNX Runtime](https://img.shields.io/badge/E5-ONNX%20Runtime-58449A)
 
-**서비스 상태**　Windows·Linux 로컬 통합 검증 완료. NCP 한국 VPC 배포 준비 중이며, 공인 HTTPS 주소는 실제 배포를 확인한 뒤 안내합니다.
+**서비스 상태**　NAVER Cloud Platform 한국 VPC에 배포했습니다. 학교 발표·평가 기간에는 브라우저에서 바로 접속할 수 있습니다. [시연 서비스 열기](https://211.233.194.8)
 
 ## 대화를 읽는 방법
 
 질문에 답하면 채팅 옆에 해당 문답이 노드로 나타납니다. 앞에서 정한 단가와 인원으로 금액을 계산하면 두 출처가 부모가 될 수 있습니다. 단어만 같은 독립 질문은 ROOT에서 새 가지로 시작할 수 있습니다. 노드나 검색 결과를 선택해 원문으로 돌아가고, 자동 연결이 기대와 다르면 이전 문답을 다시 골라 잠글 수 있습니다.
 
-| 로그인 | 대화와 지도 |
+| 로그인 | 공개 회원가입 |
 |---|---|
-| ![합성 로그인 화면](docs/images/login.png) | ![합성 사용자 A의 대화와 ROOT](docs/images/account-a.png) |
+| ![최종 로그인 화면](docs/images/final-login.png) | ![아이디·비밀번호·확인만 입력하는 가입 화면](docs/images/final-signup.png) |
 
-초대 가입한 사용자별로 대화·그래프·첨부가 저장됩니다. 재로그인하면 본인 자료를 다시 열 수 있습니다. 첨부는 문답에 연결해 저장하는 기능입니다. 위 이미지는 합성 검증의 원본 화면입니다. 복수 부모와 수동 잠금은 서비스 검사에서도 확인했습니다. [사용 안내](https://github.com/lecoddir/p-project-1/wiki/User-Guide)
+초대코드 없이 가입해 새 대화를 열 수 있습니다. 질문 입력란 위에 OpenAI 전송 및 서버 저장 안내가 표시됩니다. 개인정보나 민감정보는 입력하지 마세요. 대화·지도·첨부는 사용자별로 저장되며 로그아웃 후에도 다시 열 수 있습니다. 가입 정원은 15개 계정, 일일 AI 이용량은 사용자당 20단위입니다. [서비스 사용 안내](https://github.com/lecoddir/p-project-1/wiki/User-Guide)
+
+| 복수 부모 자동 연결 | 연결 편집 및 확정 |
+|---|---|
+| ![배지 단가와 수량을 함께 참조한 세 번째 답변](docs/images/cloud-auto.png) | ![두 부모를 선택한 연결 설정 창](docs/images/cloud-editor.png) |
+
+두 지도는 클라우드의 합성 시연 대화입니다. 서로 독립인 단가와 수량을 사용해 20,400원을 계산한 문답에 두 부모가 연결됐습니다. 사용자가 확정한 연결은 재로그인과 서버 재시작 후에도 유지됐습니다. [복원 화면](docs/images/cloud-restored.png) · [최종 질문 입력 화면](docs/images/final-composer.png)
 
 ## 서비스와 판단기
 
@@ -37,7 +43,7 @@ flowchart LR
 
 ## 연구 결과
 
-고정 Q/A **100세션·1,972문답**, 채점 **1,847문답·2,251간선**에서 GASP Full의 Micro F1은 **63.375646%**였습니다. Baseline B1의 **54.043127%**보다 **9.3325%p** 높았습니다. 초기 목표 0.80에는 미달했습니다. 추가 검증을 끄면 4.7766%p 낮아졌고, 원장·그래프 확장을 각각 끈 구성은 관측 F1이 더 높았습니다. 단일 반복 및 과거 Full 재사용에 따른 한계가 있습니다. [일곱 모델 비교](https://github.com/lecoddir/p-project-1/wiki/Experimental-Results) · [Ablation](https://github.com/lecoddir/p-project-1/wiki/Ablation-Study) · [실사용 평가](https://github.com/lecoddir/p-project-1/wiki/Real-world-Evaluation)
+고정 Q/A 평가셋 `linktomap-eval100-v1.0.0`의 **100세션·1,972문답**, 채점 **1,847문답·2,251간선**에서 GASP Full의 Micro F1은 **63.375646%**였습니다. Baseline B1의 **54.043127%**보다 **9.332519%p** 높았습니다. 초기 목표 0.80에는 미달했습니다. 추가 검증을 끄면 4.7766%p 낮아졌고, 원장·그래프 확장을 각각 끈 구성은 관측 F1이 더 높았습니다. 단일 반복 및 과거 Full 재사용에 따른 한계가 있습니다. [일곱 모델 비교](https://github.com/lecoddir/p-project-1/wiki/Experimental-Results) · [Ablation](https://github.com/lecoddir/p-project-1/wiki/Ablation-Study) · [실사용 평가](https://github.com/lecoddir/p-project-1/wiki/Real-world-Evaluation)
 
 ## 설치
 

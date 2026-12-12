@@ -5,7 +5,7 @@ import { Icon } from './components/Icon'
 import { makeClient } from './api'
 import './account.css'
 
-type Auth = { user: string | null; csrf: string }
+type Auth = { user: string | null; csrf: string; signup_mode?: 'open' | 'invite' | 'closed' }
 type Screen = Auth & { client: ReturnType<typeof makeClient>; serial: number }
 const channelName = 'linktomap:account-change'
 
@@ -94,9 +94,9 @@ export default function AccountGate() {
       <label>아이디<input autoComplete="username" name="username" required pattern="[A-Za-z0-9_]{4,24}" maxLength={24}/></label>
       <label>비밀번호<input type="password" autoComplete={register?'new-password':'current-password'} name="password" required minLength={8} maxLength={128}/></label>
       {register&&<><label>비밀번호 확인<input type="password" autoComplete="new-password" name="confirmation" required minLength={8} maxLength={128}/></label>
-      <label>초대코드<input type="password" autoComplete="off" name="invite" required maxLength={256}/></label></>}
+      {screen.signup_mode !== 'open' && <label>초대코드<input type="password" autoComplete="off" name="invite" required maxLength={256}/></label>}</>}
       <button className="primary block" disabled={busy}>{register?'가입하기':'로그인'}</button>
-      <button type="button" disabled={busy} onClick={()=>{setRegister(!register);setNotice('')}}>{register?'로그인으로 돌아가기':'회원가입'}</button>
+      <button type="button" disabled={busy || screen.signup_mode === 'closed'} onClick={()=>{setRegister(!register);setNotice('')}}>{register?'로그인으로 돌아가기':'회원가입'}</button>
     </form>}
   </section></main>
 }
