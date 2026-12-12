@@ -1,0 +1,3 @@
+* -text
+# Keep exact frozen bytes, including historical CRLF files.
+*.png binary

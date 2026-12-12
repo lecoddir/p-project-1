@@ -1,0 +1,29 @@
+{
+  "note": "판단 헤드 가중치 (손으로 정한 시작값). 실제 대화를 라벨링한 뒤 `python -m app.evaluate <파일> --fit` 으로 다시 학습하면 이 파일을 덮어쓴다.",
+  "model": "intfloat/multilingual-e5-small:onnx/model_qint8_avx512_vnni.onnx",
+  "sim_center": 0.867,
+  "parent": {
+    "gap_qq": 0.8,
+    "gap_qa": 1.2,
+    "gap_aa": 0.8,
+    "prev": 1.0,
+    "prev_deixis": 1.5,
+    "prev_return": -1.5,
+    "lex_q": 2.0,
+    "lex_a": 1.0
+  },
+  "center": {
+    "bias": -0.5,
+    "max_sim": -1.5,
+    "deixis": -2.0,
+    "return": -2.0,
+    "newtopic": 2.0,
+    "short": -0.5
+  },
+  "relation": {
+    "elaborate": {"bias": 1.0, "cue": 0.0, "proto": 0.5},
+    "example": {"bias": -0.5, "cue": 3.0, "proto": 0.5},
+    "compare": {"bias": -0.5, "cue": 3.0, "proto": 0.5},
+    "correct": {"bias": -1.0, "cue": 3.5, "proto": 0.5}
+  }
+}
