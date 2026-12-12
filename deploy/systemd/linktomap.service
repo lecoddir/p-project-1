@@ -1,0 +1,28 @@
+[Unit]
+Description=LinkToMap GASP Full
+After=local-fs.target network.target
+RequiresMountsFor=/var/lib/linktomap
+
+[Service]
+Type=simple
+User=linktomap
+Group=linktomap-proxy
+WorkingDirectory=/opt/linktomap/backend
+EnvironmentFile=/etc/linktomap/service.env
+ExecStart=/bin/bash /opt/linktomap/deploy/linux/start.sh
+KillMode=control-group
+Delegate=yes
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=140
+UMask=0077
+RuntimeDirectory=linktomap
+RuntimeDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ReadWritePaths=/var/lib/linktomap /run/linktomap
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+[Install]
+WantedBy=multi-user.target
